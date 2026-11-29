@@ -76,3 +76,4 @@
 - 手机版0.77.0优化加载，不改0.76.1的3D视觉或游戏规则。map-images/mobile/*.webp是界面轻量展示，原PNG保留；仅地图素材变更时运行build:images，不因加鱼重编码地图或旧鱼图片。
 - 所有运行时/样式/受控资产变更后必须执行npm run build:release并提交生成的package.json元数据，推送前npm run check:release。内容哈希按文件独立变化，静态依赖用于modulepreload；动态地图只预加载用户选中者，预览不能执行main或构建3D。新鱼check-new-fish会自动刷新元数据，git-network push先核对元数据，不能绕过陈旧哈希错误直接发布。
 - scene-texture-data.js必须保持原颜色和法线像素；Worker通过已校验的资源URL获取模块，完成后终止，CPU像素缓存硬上限12MiB。无Worker须分任务回退；不把像素缓存写入存档。map-runtime只预编译可见物体，失败释放场景，沿用map-entry的原子收费和回滚；不能在钓鱼操作中继续初始化纹理。验收包含tests/browser/mobile-loading.cjs的限速前后对照、无Worker回退、编译失败/重试不重复扣费，以及原触屏/三槽存档/四图资源回归。
+- 手机版整页缩放：根页面touch-action:none与视口限制用于防止浏览器原生双指/连点误放大；世界地图自身的Pointer Events缩放必须保留。mobile-viewport.js在世界地图阶段补齐旧HTML视口并兼容取消Safari gesturestart/gesturechange，不全局取消touchstart/touchend，不拦截click或stopPropagation；后代原生滚动容器仍可单指滚动，连续点击和两手收线/转竿不得被吞。维护tests/browser/mobile-zoom.cjs及mobile.cjs，保护三个存档及电脑版存档键，不修改存档或游戏机制。

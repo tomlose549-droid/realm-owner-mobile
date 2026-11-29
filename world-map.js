@@ -1,9 +1,11 @@
+import {configureMobileViewport} from './mobile-viewport.js';
 import {restoreQuests} from './quest-rules.js';
 import {mapUnlocked} from './shop-progression.js';
 import {createSaveSlots} from './save-slots.js';
 import {PLAYER_STORAGE_KEY} from './player-storage.js';
 import {assetUrl,releaseVersion} from './release-assets.js';
 import {WORLD_LOCATIONS,WORLD_IMAGE} from './world-map-data.js';
+configureMobileViewport();
 const root=document.querySelector('#world-map'),viewport=document.querySelector('#world-viewport'),surface=document.querySelector('#world-surface'),image=document.querySelector('#world-image'),card=document.querySelector('#world-preview'),preview=document.querySelector('#world-preview-image'),status=document.querySelector('#world-status');
 let game=null,gamePromise=null,selected=null,busy=false,ready=false,zoom=1,panX=0,panY=0,pinch=null,moved=false;
 const pointers=new Map(),markers=new Map();let unlockedMaps=new Set(['summer-pond']);
