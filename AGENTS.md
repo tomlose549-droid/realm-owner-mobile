@@ -77,3 +77,7 @@
 - 所有运行时/样式/受控资产变更后必须执行npm run build:release并提交生成的package.json元数据，推送前npm run check:release。内容哈希按文件独立变化，静态依赖用于modulepreload；动态地图只预加载用户选中者，预览不能执行main或构建3D。新鱼check-new-fish会自动刷新元数据，git-network push先核对元数据，不能绕过陈旧哈希错误直接发布。
 - scene-texture-data.js必须保持原颜色和法线像素；Worker通过已校验的资源URL获取模块，完成后终止，CPU像素缓存硬上限12MiB。无Worker须分任务回退；不把像素缓存写入存档。map-runtime只预编译可见物体，失败释放场景，沿用map-entry的原子收费和回滚；不能在钓鱼操作中继续初始化纹理。验收包含tests/browser/mobile-loading.cjs的限速前后对照、无Worker回退、编译失败/重试不重复扣费，以及原触屏/三槽存档/四图资源回归。
 - 手机版整页缩放：根页面touch-action:none与视口限制用于防止浏览器原生双指/连点误放大；世界地图自身的Pointer Events缩放必须保留。mobile-viewport.js在世界地图阶段补齐旧HTML视口并兼容取消Safari gesturestart/gesturechange，不全局取消touchstart/touchend，不拦截click或stopPropagation；后代原生滚动容器仍可单指滚动，连续点击和两手收线/转竿不得被吞。维护tests/browser/mobile-zoom.cjs及mobile.cjs，保护三个存档及电脑版存档键，不修改存档或游戏机制。
+
+- 本次手机版同步电脑版0.87.0（93e8d977），保留触屏、mobile-viewport、Worker纹理、WebP预览、按内容哈希预加载及原realm-owner-mobile三个存档键。默认低档避免首入加载写实模型，中高档按需；云账号缓存与画质偏好使用手机版独立键，不能与同源电脑版串写。
+- 仓库出售模式：同一鱼触屏连续两次点击才出售，滑动／取消／切箱／关窗清除确认，不接受合成鼠标双击重复结算。未选中的鱼及背包不出售。仍使用原store.run事务保存，失败不扣鱼、不发金币。
+- 首个新账号自动迁游客进度由006_mobile_first_guest.sql的autoLegacy选项保证：仅新注册且浏览器历史创建数为0时迁入，已有账号及第二个新账号忽略自动迁档，手动迁入沿用原规则。失败整体回滚，保留游客数据。006当前未部署，须批准发布后先迁移再上线网页；不改001–005已部署文件，不改变电脑版未发送autoLegacy时的行为。

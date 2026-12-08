@@ -1,0 +1,15 @@
+import {PGlite} from '@electric-sql/pglite';
+import {pgcrypto} from '@electric-sql/pglite/contrib/pgcrypto';
+import {readFile} from 'node:fs/promises';
+
+export async function cloudDatabase(){
+  const db=new PGlite({extensions:{pgcrypto}});
+  await db.exec('create role anon; create role authenticated;');
+  await db.exec(await readFile(new URL('../../cloud/migrations/001_accounts.sql',import.meta.url),'utf8'));
+  await db.exec(await readFile(new URL('../../cloud/migrations/002_social.sql',import.meta.url),'utf8'));
+  await db.exec(await readFile(new URL('../../cloud/migrations/003_bans.sql',import.meta.url),'utf8'));
+  await db.exec(await readFile(new URL('../../cloud/migrations/004_ban_indexes.sql',import.meta.url),'utf8'));
+  await db.exec(await readFile(new URL('../../cloud/migrations/005_searcher_directory.sql',import.meta.url),'utf8'));
+  await db.exec(await readFile(new URL('../../cloud/migrations/006_mobile_first_guest.sql',import.meta.url),'utf8'));
+  return {db,async call(action,p={}){return (await db.query('select public.fr_account($1,$2::jsonb) result',[action,JSON.stringify(p)])).rows[0].result;}};
+}

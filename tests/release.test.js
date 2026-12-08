@@ -17,11 +17,20 @@ test('import-map manifest covers every runtime module and every relative module 
   return (await Promise.all(entries.map(entry=>entry.isDirectory()?mapModules(directory+'/'+entry.name):entry.name.endsWith('.js')?[directory+'/'+entry.name]:[]))).flat();
  }
  const maps=await mapModules();
- const expected=[...root,...maps,'vendor/three.module.js','vendor/three.core.js'].sort();assert.deepEqual([...modules].sort(),expected);
+ const expected=[...root,...maps,...await mapModules('rendering'),...await mapModules('vendor/addons'),'vendor/three.module.js','vendor/three.core.js'].sort();assert.deepEqual([...modules].sort(),expected);
  for(const name of modules){const source=await read(name);assert.ok(!/from\s+['"][^'"]+\?v=/.test(source),name+' has a manual module version');for(const m of source.matchAll(/(?:from\s*|import\s*\()\s*['"](\.[^'"]+)['"]/g)){const url=new URL(m[1],new URL('../'+name,import.meta.url));const relative=decodeURI(url.pathname.slice(new URL('../',import.meta.url).pathname.length));assert.ok(modules.includes(relative),name+' missing dependency '+relative);}}
  for(const name of [...config.styles,...config.preloadImages])assert.ok((await readFile(new URL('../'+name,import.meta.url))).length>0);
 });
 test('asset helper reads the active release without hardcoded versions and preserves Node fallback',()=>{
  const old=globalThis.fisherRelease;try{delete globalThis.fisherRelease;assert.equal(releaseVersion(),null);assert.ok(assetUrl('./audio/hooked.wav').endsWith('/audio/hooked.wav'));
  globalThis.fisherRelease={version:'8.9.10',assetUrl:p=>'release:'+p};assert.equal(releaseVersion(),'8.9.10');assert.equal(assetUrl('./fish-images/example.webp'),'release:./fish-images/example.webp');}finally{if(old===undefined)delete globalThis.fisherRelease;else globalThis.fisherRelease=old;}
+});
+
+test('standalone searcher has a versioned minimal entry and cannot load the game account or renderer',async()=>{
+ const config=manifest.fisherRealm.searcher;assert.equal(config.entry,'searcher.js');assert.ok(config.modules.includes(config.entry));
+ for(const path of [...config.modules,...config.styles])assert.ok((await readFile(new URL('../'+path,import.meta.url))).length);
+ for(const path of config.modules){assert.ok(manifest.fisherRealm.modules.includes(path));assert.ok(!/three|world-map|cloud-account|main\.js/.test(path));
+  const source=await read(path);for(const m of source.matchAll(/(?:from\s*|import\s*\()\s*['"](\.[^'"]+)['"]/g)){assert.ok(config.modules.includes(m[1].replace(/^\.\//,'')),path+' has a game dependency');}
+ }
+ const html=await read('searcher.html');assert.match(html,/cache:'no-store'/);assert.match(html,/importmap/);assert.match(html,/manifest\.version/);assert.ok(!html.includes('release-loader.js'));assert.ok(!(await read('account-panel.js')).includes('searcher'));
 });
