@@ -1,0 +1,609 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "buildVersion": 4,
+      "id": "rock_face_01",
+      "source": "https://polyhaven.com/a/rock_face_01",
+      "license": "CC0-1.0",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_face_01/rock_face_01_1k.gltf",
+      "lods": [
+        {
+          "file": "map-assets/sac-actun/models/rock_face_01/lod0.gltf",
+          "bytes": 1812,
+          "triangles": 3630,
+          "resources": [
+            {
+              "file": "map-assets/sac-actun/models/rock_face_01/textures/map-0.ktx2",
+              "bytes": 333752,
+              "sha256": "d75f04eb0532878c64d0e7639371aeb0888ee492665384e6a1ce5d7fa8e40da1"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_01/textures/map-1.ktx2",
+              "bytes": 208926,
+              "sha256": "a8245434055c5882d0b5c77c1e53ad599eb045623584dc0db948e5c5c14d250e"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_01/textures/map-2.ktx2",
+              "bytes": 52540,
+              "sha256": "149b98f1bd02839885d36d70d3b5f0197fc19812578aa9ea595940a0ce66bc7e"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_01/lod0-0.bin",
+              "bytes": 91316,
+              "sha256": "d678434eef25d8ea95432b55463f8d67d29a0a904d71c1f9695a5bd20ccfd352"
+            }
+          ],
+          "sha256": "cc6b94a895c3b4345734860121c66245941d43211f8130d98df1799825db4219"
+        },
+        {
+          "file": "map-assets/sac-actun/models/rock_face_01/lod1.gltf",
+          "bytes": 1805,
+          "triangles": 1209,
+          "resources": [
+            {
+              "file": "map-assets/sac-actun/models/rock_face_01/textures/map-0.ktx2",
+              "bytes": 333752,
+              "sha256": "d75f04eb0532878c64d0e7639371aeb0888ee492665384e6a1ce5d7fa8e40da1"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_01/textures/map-1.ktx2",
+              "bytes": 208926,
+              "sha256": "a8245434055c5882d0b5c77c1e53ad599eb045623584dc0db948e5c5c14d250e"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_01/textures/map-2.ktx2",
+              "bytes": 52540,
+              "sha256": "149b98f1bd02839885d36d70d3b5f0197fc19812578aa9ea595940a0ce66bc7e"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_01/lod1-0.bin",
+              "bytes": 32952,
+              "sha256": "0b5d43a9cbff8e843e90e5832be162faa15a4c06b251fd5a926353644f31e27e"
+            }
+          ],
+          "sha256": "f274e458b886fa88307b81cb97ce286232225c36a1560c1bc49356e7ffdb55c8"
+        },
+        {
+          "file": "map-assets/sac-actun/models/rock_face_01/lod2.gltf",
+          "bytes": 1805,
+          "triangles": 363,
+          "resources": [
+            {
+              "file": "map-assets/sac-actun/models/rock_face_01/textures/map-0.ktx2",
+              "bytes": 333752,
+              "sha256": "d75f04eb0532878c64d0e7639371aeb0888ee492665384e6a1ce5d7fa8e40da1"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_01/textures/map-1.ktx2",
+              "bytes": 208926,
+              "sha256": "a8245434055c5882d0b5c77c1e53ad599eb045623584dc0db948e5c5c14d250e"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_01/textures/map-2.ktx2",
+              "bytes": 52540,
+              "sha256": "149b98f1bd02839885d36d70d3b5f0197fc19812578aa9ea595940a0ce66bc7e"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_01/lod2-0.bin",
+              "bytes": 11460,
+              "sha256": "7962a19caf94a0eca158c0e70d6523cb49f517efe35cd8db9032324b252e2112"
+            }
+          ],
+          "sha256": "2d5738a3105c2d72019ab974d674fc3e67c9985e601799a5ba3863c8dc5619b6"
+        }
+      ]
+    },
+    {
+      "buildVersion": 4,
+      "id": "rock_face_02",
+      "source": "https://polyhaven.com/a/rock_face_02",
+      "license": "CC0-1.0",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_face_02/rock_face_02_1k.gltf",
+      "lods": [
+        {
+          "file": "map-assets/sac-actun/models/rock_face_02/lod0.gltf",
+          "bytes": 1813,
+          "triangles": 5318,
+          "resources": [
+            {
+              "file": "map-assets/sac-actun/models/rock_face_02/textures/map-0.ktx2",
+              "bytes": 337332,
+              "sha256": "cb6a8a3c4e4ad2be4cad5a6d6fa2ca3f3d122a02033cba5f75f03436287810c3"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_02/textures/map-1.ktx2",
+              "bytes": 217030,
+              "sha256": "695df54d654d1356e987fd9bc816de55dff428292c57061416ef633a9b288e6f"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_02/textures/map-2.ktx2",
+              "bytes": 58059,
+              "sha256": "d17480004ae410be9ae35335f4f2c6e636be584d5a051a92464952b051fd3f51"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_02/lod0-0.bin",
+              "bytes": 138276,
+              "sha256": "3c83f67635266446aa295a715c1decd1d310570ceeae0f107a8c05aaefd9c824"
+            }
+          ],
+          "sha256": "0c729ffca98af8dae2059f95e449bc7d2e7c2dc8ceec4e4e2d960c9a3bdfa4e3"
+        },
+        {
+          "file": "map-assets/sac-actun/models/rock_face_02/lod1.gltf",
+          "bytes": 1809,
+          "triangles": 1773,
+          "resources": [
+            {
+              "file": "map-assets/sac-actun/models/rock_face_02/textures/map-0.ktx2",
+              "bytes": 337332,
+              "sha256": "cb6a8a3c4e4ad2be4cad5a6d6fa2ca3f3d122a02033cba5f75f03436287810c3"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_02/textures/map-1.ktx2",
+              "bytes": 217030,
+              "sha256": "695df54d654d1356e987fd9bc816de55dff428292c57061416ef633a9b288e6f"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_02/textures/map-2.ktx2",
+              "bytes": 58059,
+              "sha256": "d17480004ae410be9ae35335f4f2c6e636be584d5a051a92464952b051fd3f51"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_02/lod1-0.bin",
+              "bytes": 51568,
+              "sha256": "ddf247d2509fe60b6fb45901c31b01b7ee2648985bb22b224423745b439c15d1"
+            }
+          ],
+          "sha256": "9ffcc56ae39205988897d48df3d39a68c25ae4aeec19d1c54ac1bfc549314a9e"
+        },
+        {
+          "file": "map-assets/sac-actun/models/rock_face_02/lod2.gltf",
+          "bytes": 1805,
+          "triangles": 532,
+          "resources": [
+            {
+              "file": "map-assets/sac-actun/models/rock_face_02/textures/map-0.ktx2",
+              "bytes": 337332,
+              "sha256": "cb6a8a3c4e4ad2be4cad5a6d6fa2ca3f3d122a02033cba5f75f03436287810c3"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_02/textures/map-1.ktx2",
+              "bytes": 217030,
+              "sha256": "695df54d654d1356e987fd9bc816de55dff428292c57061416ef633a9b288e6f"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_02/textures/map-2.ktx2",
+              "bytes": 58059,
+              "sha256": "d17480004ae410be9ae35335f4f2c6e636be584d5a051a92464952b051fd3f51"
+            },
+            {
+              "file": "map-assets/sac-actun/models/rock_face_02/lod2-0.bin",
+              "bytes": 19192,
+              "sha256": "a9e2f9a1c957f08532dda896345ea73654a4989e23f849ab52b9fc67be845e07"
+            }
+          ],
+          "sha256": "4d7ec90e892cc045aefae2d1b56b0f5829df256b850df51542cf6e8642733949"
+        }
+      ]
+    },
+    {
+      "buildVersion": 4,
+      "id": "dead_tree_trunk",
+      "source": "https://polyhaven.com/a/dead_tree_trunk",
+      "license": "CC0-1.0",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/dead_tree_trunk/dead_tree_trunk_1k.gltf",
+      "lods": [
+        {
+          "file": "map-assets/sac-actun/models/dead_tree_trunk/lod0.gltf",
+          "bytes": 1817,
+          "triangles": 16285,
+          "resources": [
+            {
+              "file": "map-assets/sac-actun/models/dead_tree_trunk/textures/map-0.ktx2",
+              "bytes": 338385,
+              "sha256": "4229b0c049b6b041670f63163d5418c034001b092daaab0d4c0840089cf9aeb4"
+            },
+            {
+              "file": "map-assets/sac-actun/models/dead_tree_trunk/textures/map-1.ktx2",
+              "bytes": 181052,
+              "sha256": "3160089234d2b9fac5cfc2610bc62cf6639ca04e689792f74c27659d43c9f19c"
+            },
+            {
+              "file": "map-assets/sac-actun/models/dead_tree_trunk/textures/map-2.ktx2",
+              "bytes": 52777,
+              "sha256": "b70741b672747fe7471e830005868e4af3eb63e9a6d7a2f9cc8a936956bf68ca"
+            },
+            {
+              "file": "map-assets/sac-actun/models/dead_tree_trunk/lod0-0.bin",
+              "bytes": 388432,
+              "sha256": "fc15d300e0fd5486c012b69432c670dad4cc2d2ef0e55117f077adb643af092a"
+            }
+          ],
+          "sha256": "d14d4b1808ccd8319e4d573d25a8ce0a030abd8b9abbafcea3c3d3a0086376c0"
+        },
+        {
+          "file": "map-assets/sac-actun/models/dead_tree_trunk/lod1.gltf",
+          "bytes": 1816,
+          "triangles": 4576,
+          "resources": [
+            {
+              "file": "map-assets/sac-actun/models/dead_tree_trunk/textures/map-0.ktx2",
+              "bytes": 338385,
+              "sha256": "4229b0c049b6b041670f63163d5418c034001b092daaab0d4c0840089cf9aeb4"
+            },
+            {
+              "file": "map-assets/sac-actun/models/dead_tree_trunk/textures/map-1.ktx2",
+              "bytes": 181052,
+              "sha256": "3160089234d2b9fac5cfc2610bc62cf6639ca04e689792f74c27659d43c9f19c"
+            },
+            {
+              "file": "map-assets/sac-actun/models/dead_tree_trunk/textures/map-2.ktx2",
+              "bytes": 52777,
+              "sha256": "b70741b672747fe7471e830005868e4af3eb63e9a6d7a2f9cc8a936956bf68ca"
+            },
+            {
+              "file": "map-assets/sac-actun/models/dead_tree_trunk/lod1-0.bin",
+              "bytes": 116512,
+              "sha256": "127282c2d2f647858c2f9e086b1bc0ea80f8e57b77d43bc425cfbd71d38a53b5"
+            }
+          ],
+          "sha256": "a3e09d0af2cf2ed58d2c31baec277026ad371b0f80ea703b49c9b7f01fccb9cc"
+        },
+        {
+          "file": "map-assets/sac-actun/models/dead_tree_trunk/lod2.gltf",
+          "bytes": 1808,
+          "triangles": 1218,
+          "resources": [
+            {
+              "file": "map-assets/sac-actun/models/dead_tree_trunk/textures/map-0.ktx2",
+              "bytes": 338385,
+              "sha256": "4229b0c049b6b041670f63163d5418c034001b092daaab0d4c0840089cf9aeb4"
+            },
+            {
+              "file": "map-assets/sac-actun/models/dead_tree_trunk/textures/map-1.ktx2",
+              "bytes": 181052,
+              "sha256": "3160089234d2b9fac5cfc2610bc62cf6639ca04e689792f74c27659d43c9f19c"
+            },
+            {
+              "file": "map-assets/sac-actun/models/dead_tree_trunk/textures/map-2.ktx2",
+              "bytes": 52777,
+              "sha256": "b70741b672747fe7471e830005868e4af3eb63e9a6d7a2f9cc8a936956bf68ca"
+            },
+            {
+              "file": "map-assets/sac-actun/models/dead_tree_trunk/lod2-0.bin",
+              "bytes": 34540,
+              "sha256": "1d594449dc7dfe1f3a859c3118132a4051253a9405bd305f07437add1cf9b091"
+            }
+          ],
+          "sha256": "a0d01686ae7ad95ff2c9486780f923a28c1d23da22b6da931f49102bf14b9d95"
+        }
+      ]
+    },
+    {
+      "buildVersion": 4,
+      "id": "island_tree_01",
+      "source": "https://polyhaven.com/a/island_tree_01",
+      "license": "CC0-1.0",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_01/island_tree_01_1k.gltf",
+      "lods": [
+        {
+          "file": "map-assets/summer-pond/models/island_tree_01/lod0.gltf",
+          "bytes": 5027,
+          "triangles": 35817,
+          "resources": [
+            {
+              "file": "map-assets/summer-pond/models/island_tree_01/textures/map-0.ktx2",
+              "bytes": 336596,
+              "sha256": "d2d2ccdaad9f22d8573110bf99a9a04319a102598b7f418fc0773aab9f267f09"
+            },
+            {
+              "file": "map-assets/summer-pond/models/island_tree_01/textures/map-1.ktx2",
+              "bytes": 197773,
+              "sha256": "1394b9caa5845722dcb759a88761231e6caa130a052522748db150ab4132d4b5"
+            },
+            {
+              "file": "map-assets/summer-pond/models/island_tree_01/textures/map-2.ktx2",
+              "bytes": 54327,
+              "sha256": "acaa93ae56f8eeb60d96c95e897a45e4d38994f386a422da10483a941794cf4e"
+            },
+            {
+              "file": "map-assets/summer-pond/models/island_tree_01/textures/map-3.ktx2",
+              "bytes": 268754,
+              "sha256": "429c861b7f8d4b880518f2a801dbc039b6b0d850f5faf462c1cc6803f604d625"
+            },
+            {
+              "file": "map-assets/summer-pond/models/island_tree_01/textures/map-4.ktx2",
+              "bytes": 66966,
+              "sha256": "cf3e3dee8485e464d50c8a3b0db072747a543d857bfe75cc29f72e843d48afa5"
+            },
+            {
+              "file": "map-assets/summer-pond/models/island_tree_01/textures/map-5.ktx2",
+              "bytes": 45624,
+              "sha256": "dfa5b5f25b6d2be2875f8afc87959e92901b48c6800bf608645a906c71bc4ac3"
+            },
+            {
+              "file": "map-assets/summer-pond/models/island_tree_01/textures/map-6.ktx2",
+              "bytes": 334926,
+              "sha256": "3bcf3f4ff3beba515e0ecdde8b5119f712bbdb57f1efb4a1eb7961d8dc6903c9"
+            },
+            {
+              "file": "map-assets/summer-pond/models/island_tree_01/textures/map-7.ktx2",
+              "bytes": 198215,
+              "sha256": "2300a114d7c4f6a36200b1a0d62cd727e7093c3a913722fc507a8007cb7534ec"
+            },
+            {
+              "file": "map-assets/summer-pond/models/island_tree_01/textures/map-8.ktx2",
+              "bytes": 46227,
+              "sha256": "49c74021d64ba5572d5a10780bef4c825e58cf311cf7787ff509b67ef2c00c98"
+            },
+            {
+              "file": "map-assets/summer-pond/models/island_tree_01/lod0-0.bin",
+              "bytes": 4849304,
+              "sha256": "0910e77ea3c88b29f58806a412735a894e3686ca104f781605400e5fd585c2fe"
+            }
+          ],
+          "sha256": "b8cc99934d77eae6c25e6f50567b1a05a063fba52af698260efce67d916e1537"
+        },
+        {
+          "file": "map-assets/summer-pond/models/island_tree_01/impostor.glb",
+          "bytes": 96428,
+          "triangles": 4,
+          "resources": [],
+          "impostor": true,
+          "sha256": "b2af093fd0096395832c85827df353ad365eebccef2cf0381aa045ca9487fca1"
+        },
+        {
+          "file": "map-assets/summer-pond/models/island_tree_01/impostor.glb",
+          "bytes": 96428,
+          "triangles": 4,
+          "resources": [],
+          "impostor": true,
+          "sha256": "b2af093fd0096395832c85827df353ad365eebccef2cf0381aa045ca9487fca1"
+        }
+      ]
+    },
+    {
+      "buildVersion": 4,
+      "id": "rock_moss_set_01",
+      "source": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0-1.0",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_01/rock_moss_set_01_1k.gltf",
+      "lods": [
+        {
+          "file": "map-assets/summer-pond/models/rock_moss_set_01/lod0.gltf",
+          "bytes": 5723,
+          "triangles": 7569,
+          "resources": [
+            {
+              "file": "map-assets/summer-pond/models/rock_moss_set_01/textures/map-0.ktx2",
+              "bytes": 230315,
+              "sha256": "929461867db4468808dbf7c08f67bc4081c5d672a19ac33bd6013dca97710b2b"
+            },
+            {
+              "file": "map-assets/summer-pond/models/rock_moss_set_01/textures/map-1.ktx2",
+              "bytes": 138601,
+              "sha256": "ba0fe1421f1fabfefdbb535f3ca490963b932941110d0fe2455b2e89b3fa5326"
+            },
+            {
+              "file": "map-assets/summer-pond/models/rock_moss_set_01/textures/map-2.ktx2",
+              "bytes": 34571,
+              "sha256": "56f4d2049921c2e834b3c8e183fe23e43d46447d4aeec6aec9349506818c783a"
+            },
+            {
+              "file": "map-assets/summer-pond/models/rock_moss_set_01/lod0-0.bin",
+              "bytes": 201416,
+              "sha256": "563f8b2acc6ffc80b35b0d1a45db1a28975a316e08722cd2f5021333b5c7d4e2"
+            }
+          ],
+          "sha256": "9a23b2599493051804b6070c142a294efc221b1e423f4b5d8d8abb95b5b91286"
+        },
+        {
+          "file": "map-assets/summer-pond/models/rock_moss_set_01/lod1.gltf",
+          "bytes": 5707,
+          "triangles": 2205,
+          "resources": [
+            {
+              "file": "map-assets/summer-pond/models/rock_moss_set_01/textures/map-0.ktx2",
+              "bytes": 230315,
+              "sha256": "929461867db4468808dbf7c08f67bc4081c5d672a19ac33bd6013dca97710b2b"
+            },
+            {
+              "file": "map-assets/summer-pond/models/rock_moss_set_01/textures/map-1.ktx2",
+              "bytes": 138601,
+              "sha256": "ba0fe1421f1fabfefdbb535f3ca490963b932941110d0fe2455b2e89b3fa5326"
+            },
+            {
+              "file": "map-assets/summer-pond/models/rock_moss_set_01/textures/map-2.ktx2",
+              "bytes": 34571,
+              "sha256": "56f4d2049921c2e834b3c8e183fe23e43d46447d4aeec6aec9349506818c783a"
+            },
+            {
+              "file": "map-assets/summer-pond/models/rock_moss_set_01/lod1-0.bin",
+              "bytes": 66800,
+              "sha256": "a0994ef5ce0d2566e0b849c3dbe7083bf1224ce9f75cff1349228a46f67a6a42"
+            }
+          ],
+          "sha256": "1b9c7a4755b35d70d780b230e383be3e5587c4dcb1ada2da298c2c333623ee23"
+        },
+        {
+          "file": "map-assets/summer-pond/models/rock_moss_set_01/lod2.gltf",
+          "bytes": 5683,
+          "triangles": 671,
+          "resources": [
+            {
+              "file": "map-assets/summer-pond/models/rock_moss_set_01/textures/map-0.ktx2",
+              "bytes": 230315,
+              "sha256": "929461867db4468808dbf7c08f67bc4081c5d672a19ac33bd6013dca97710b2b"
+            },
+            {
+              "file": "map-assets/summer-pond/models/rock_moss_set_01/textures/map-1.ktx2",
+              "bytes": 138601,
+              "sha256": "ba0fe1421f1fabfefdbb535f3ca490963b932941110d0fe2455b2e89b3fa5326"
+            },
+            {
+              "file": "map-assets/summer-pond/models/rock_moss_set_01/textures/map-2.ktx2",
+              "bytes": 34571,
+              "sha256": "56f4d2049921c2e834b3c8e183fe23e43d46447d4aeec6aec9349506818c783a"
+            },
+            {
+              "file": "map-assets/summer-pond/models/rock_moss_set_01/lod2-0.bin",
+              "bytes": 25756,
+              "sha256": "ca4ee739533fe7f413b04756868b4f3686e1356f7b5046e2fdc82d3915c3f5d8"
+            }
+          ],
+          "sha256": "0a0103489698fd3d6c11d151aeaf32c11dcec4bf4882333626cc68f08d6a48c7"
+        }
+      ]
+    },
+    {
+      "buildVersion": 4,
+      "id": "fern_02",
+      "source": "https://polyhaven.com/a/fern_02",
+      "license": "CC0-1.0",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fern_02/fern_02_1k.gltf",
+      "lods": [
+        {
+          "file": "map-assets/summer-pond/models/fern_02/lod0.gltf",
+          "bytes": 4061,
+          "triangles": 4045,
+          "resources": [
+            {
+              "file": "map-assets/summer-pond/models/fern_02/textures/map-0.ktx2",
+              "bytes": 230735,
+              "sha256": "3814afdd7dce734f5b5b869ad0492c854d9d74628e67ff7994680979fb1ec9fd"
+            },
+            {
+              "file": "map-assets/summer-pond/models/fern_02/textures/map-1.ktx2",
+              "bytes": 111566,
+              "sha256": "df9bb83d885d45e636968789351b15b553872a63d6ec2c00b93984ddf281dbb5"
+            },
+            {
+              "file": "map-assets/summer-pond/models/fern_02/textures/map-2.ktx2",
+              "bytes": 26554,
+              "sha256": "bca888aeff1bbb8683b78e709870c2b9fa74a18b11fe91f749e7b48aeb38091e"
+            },
+            {
+              "file": "map-assets/summer-pond/models/fern_02/lod0-0.bin",
+              "bytes": 114004,
+              "sha256": "a7f54fd3c3d958220ed88f1112a1c6850440d96caee6efd13a2caca5d04e67d2"
+            }
+          ],
+          "sha256": "6e1cd983f85147ea220c76b3d1cf2f4f16fa2933ca33db93865d0ff06fd7c561"
+        },
+        {
+          "file": "map-assets/summer-pond/models/fern_02/lod1.gltf",
+          "bytes": 4041,
+          "triangles": 984,
+          "resources": [
+            {
+              "file": "map-assets/summer-pond/models/fern_02/textures/map-0.ktx2",
+              "bytes": 230735,
+              "sha256": "3814afdd7dce734f5b5b869ad0492c854d9d74628e67ff7994680979fb1ec9fd"
+            },
+            {
+              "file": "map-assets/summer-pond/models/fern_02/textures/map-1.ktx2",
+              "bytes": 111566,
+              "sha256": "df9bb83d885d45e636968789351b15b553872a63d6ec2c00b93984ddf281dbb5"
+            },
+            {
+              "file": "map-assets/summer-pond/models/fern_02/textures/map-2.ktx2",
+              "bytes": 26554,
+              "sha256": "bca888aeff1bbb8683b78e709870c2b9fa74a18b11fe91f749e7b48aeb38091e"
+            },
+            {
+              "file": "map-assets/summer-pond/models/fern_02/lod1-0.bin",
+              "bytes": 33588,
+              "sha256": "69831d33b5bdd111bd12d694253baccbf4e010f61ffec7403e5baf7cd585e953"
+            }
+          ],
+          "sha256": "44eaf15ad52030541861649c015e26ff491b1bbccaaadf5b8f5c8cb943591828"
+        },
+        {
+          "file": "map-assets/summer-pond/models/fern_02/lod2.gltf",
+          "bytes": 4024,
+          "triangles": 413,
+          "resources": [
+            {
+              "file": "map-assets/summer-pond/models/fern_02/textures/map-0.ktx2",
+              "bytes": 230735,
+              "sha256": "3814afdd7dce734f5b5b869ad0492c854d9d74628e67ff7994680979fb1ec9fd"
+            },
+            {
+              "file": "map-assets/summer-pond/models/fern_02/textures/map-1.ktx2",
+              "bytes": 111566,
+              "sha256": "df9bb83d885d45e636968789351b15b553872a63d6ec2c00b93984ddf281dbb5"
+            },
+            {
+              "file": "map-assets/summer-pond/models/fern_02/textures/map-2.ktx2",
+              "bytes": 26554,
+              "sha256": "bca888aeff1bbb8683b78e709870c2b9fa74a18b11fe91f749e7b48aeb38091e"
+            },
+            {
+              "file": "map-assets/summer-pond/models/fern_02/lod2-0.bin",
+              "bytes": 14000,
+              "sha256": "41a0ec9e94e9e3ec68515d21f1c81fc5f957776f27c87dee8a065f4cae39f8a0"
+            }
+          ],
+          "sha256": "a19654767baa58fa559f14fe3db8ce02b6ac52b25e91d0d61fa55a52b5df14d6"
+        }
+      ]
+    }
+  ],
+  "textures": {
+    "rock_06": {
+      "map": {
+        "file": "map-assets/sac-actun/textures/rock_06-map.ktx2",
+        "bytes": 217077
+      },
+      "normalMap": {
+        "file": "map-assets/sac-actun/textures/rock_06-normalMap.ktx2",
+        "bytes": 331155
+      },
+      "roughnessMap": {
+        "file": "map-assets/sac-actun/textures/rock_06-roughnessMap.ktx2",
+        "bytes": 43318
+      },
+      "aoMap": {
+        "file": "map-assets/sac-actun/textures/rock_06-aoMap.ktx2",
+        "bytes": 46732
+      }
+    },
+    "gravelly_sand": {
+      "map": {
+        "file": "map-assets/summer-pond/textures/gravelly_sand-map.ktx2",
+        "bytes": 193739
+      },
+      "normalMap": {
+        "file": "map-assets/summer-pond/textures/gravelly_sand-normalMap.ktx2",
+        "bytes": 331442
+      },
+      "roughnessMap": {
+        "file": "map-assets/summer-pond/textures/gravelly_sand-roughnessMap.ktx2",
+        "bytes": 26012
+      },
+      "aoMap": {
+        "file": "map-assets/summer-pond/textures/gravelly_sand-aoMap.ktx2",
+        "bytes": 55203
+      }
+    }
+  },
+  "environment": "map-assets/summer-pond/environment/sky-clouds-1k.hdr",
+  "sources": [
+    {
+      "source": "https://polyhaven.com/a/rock_face_01",
+      "license": "CC0-1.0",
+      "id": "rock_face_01"
+    },
+    {
+      "source": "https://polyhaven.com/a/rock_face_02",
+      "license": "CC0-1.0",
+      "id": "rock_face_02"
+    },
+    {
+      "source": "https://polyhaven.com/a/dead_tree_trunk",
+      "license": "CC0-1.0",
+      "id": "dead_tree_trunk"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..'),hash=data=>crypto.createHash('sha256').u
 async function metadata(pkg){
  const modules=fs.readdirSync(root).filter(n=>n.endsWith('.js')&&n!=='release-loader.js');
  for(const name of fs.readdirSync(path.join(root,'maps')))if(name.endsWith('.js'))modules.push('maps/'+name);
- modules.push('vendor/three.module.js','vendor/three.core.js');modules.sort();const moduleSet=new Set(modules),dependencies={};
+ function collect(dir){for(const e of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){const f=dir+'/'+e.name;if(e.isDirectory())collect(f);else if(f.endsWith('.js'))modules.push(f);}}collect('rendering');collect('vendor/addons');modules.push('vendor/three.module.js','vendor/three.core.js');modules.sort();const moduleSet=new Set(modules),dependencies={};
  for(const file of modules){const source=fs.readFileSync(path.join(root,file),'utf8'),links=[];for(const m of source.matchAll(/(?:\bfrom\s*|\bimport\s*)['"](\.[^'"]+)['"]/g)){const target=path.posix.normalize(path.posix.join(path.posix.dirname(file),m[1]));if(!moduleSet.has(target))throw Error('Unregistered module '+target+' from '+file);if(!links.includes(target))links.push(target);}dependencies[file]=links.sort();}
  const {WORLD_IMAGE,WORLD_LOCATIONS}=await import(pathToFileURL(path.join(root,'world-map-data.js')).href),{listMaps,getMapDefinition}=await import(pathToFileURL(path.join(root,'map-registry.js')).href),mapModules={};
  for(const {id}of listMaps()){const match=getMapDefinition(id).load.toString().match(/import\(['"]\.\/([^'"]+)['"]\)/);if(!match||!moduleSet.has(match[1]))throw Error('Missing lazy scene entry for '+id);mapModules[id]=match[1];}

@@ -7,16 +7,17 @@ export function createWarehouse({store,onOpen,onClose,toast,beforeOpen=()=>true,
   const dialog=document.querySelector('#warehouse-dialog'),bag=document.querySelector('#warehouse-bag'),grid=document.querySelector('#warehouse-grid');
   const tabs=document.querySelector('#warehouse-tabs'),hint=document.querySelector('#warehouse-hint'),saleButton=document.querySelector('#warehouse-sale');
   const unlockDialog=document.querySelector('#warehouse-unlock-dialog'),unlockMessage=document.querySelector('#warehouse-unlock-message');
+  let saleTap=null,salePointer=null,lastTouchSale=-Infinity;
   let sale=false,selected=null,drag=null,suppressClick=false,pendingBox=null,cleanups=[];
   const sourceGrid=element=>element?.closest('[data-storage-grid]');
   const sourceKey=element=>element.dataset.storageGrid==='bag'?'bag':store.model.activeBox;
   const sourceItems=source=>source==='bag'?store.model.inventory.items:store.model.boxes[source].items;
   const find=(id,source)=>sourceItems(source).find(i=>i.id===id);
   function stopImages(){for(const cleanup of cleanups)cleanup();cleanups=[];}
-  function resetDrag(){drag?.ghost?.remove();drag=null;for(const el of [bag,grid])el.classList.remove('drop-valid','drop-invalid');}
+  function resetDrag(){saleTap=null;salePointer=null;drag?.ghost?.remove();drag=null;for(const el of [bag,grid])el.classList.remove('drop-valid','drop-invalid');}
   function select(value){selected=value;for(const card of dialog.querySelectorAll('[data-fish-id]'))card.classList.toggle('selected',card.dataset.fishId===selected?.id);}
   function say(message){hint.textContent=message;}
-  function defaultHint(){say(sale?'出售中：双击右侧仓库物品出售（亮片整堆出售）；再点按钮停止。':'拖动物品在背包与仓库之间转移；也可先点鱼，再点目标格；同种亮片可合并。悬停查看售价。');}
+  function defaultHint(){say(sale?'出售中：连续点同一件仓库物品两次出售（亮片整堆出售）；再点按钮停止。':'拖动物品在背包与仓库之间转移；也可先点鱼，再点目标格；同种亮片可合并。悬停查看售价。');}
   function cells(element,width,height){
     element.replaceChildren();
     for(let y=0;y<height;y++)for(let x=0;x<width;x++){
@@ -98,10 +99,13 @@ export function createWarehouse({store,onOpen,onClose,toast,beforeOpen=()=>true,
       const cell=event.target.closest('[data-x]');if(selected&&cell)transfer(selected.id,selected.source,source,Number(cell.dataset.x),Number(cell.dataset.y));
     }
   });
-  grid.addEventListener('dblclick',event=>{
+  function sellItem(id){saleTap=null;select(null);const result=store.run('sell',[id,store.model.activeBox]);if(result.ok){say('已出售'+result.name+' × '+result.quantity+'，获得 '+result.price+' 金币。');toast('+'+result.price+' 金币 · '+result.name);}else say(result.error);}
+  grid.addEventListener('pointerdown',event=>{if(!sale||event.pointerType!=='touch')return;const card=event.target.closest('[data-fish-id]');salePointer=card?{id:card.dataset.fishId,pointer:event.pointerId,x:event.clientX,y:event.clientY,time:performance.now()}:null;});
+  grid.addEventListener('pointercancel',()=>{salePointer=null;saleTap=null;});
+  grid.addEventListener('pointerup',event=>{const start=salePointer;salePointer=null;if(!sale||event.pointerType!=='touch'||!start||start.pointer!==event.pointerId)return;const card=event.target.closest('[data-fish-id]'),time=performance.now();if(!card||card.dataset.fishId!==start.id||Math.hypot(event.clientX-start.x,event.clientY-start.y)>10||time-start.time>800){saleTap=null;return;}event.preventDefault();lastTouchSale=time;if(saleTap?.id===start.id&&saleTap.box===store.model.activeBox&&time-saleTap.time<=700){sellItem(start.id);}else{saleTap={id:start.id,box:store.model.activeBox,time};select({id:start.id,source:store.model.activeBox});say('再点同一件物品一次即可出售。');}});
+  grid.addEventListener('dblclick',event=>{if(performance.now()-lastTouchSale<1000){event.preventDefault();return;}
     if(!sale)return;const button=event.target.closest('[data-fish-id]');if(!button)return;
-    event.preventDefault();const result=store.run('sell',[button.dataset.fishId,store.model.activeBox]);
-    if(result.ok){say(`已出售${result.name} × ${result.quantity}，获得 ${result.price} 金币。`);toast(`+${result.price} 金币 · ${result.name}`);}else say(result.error);
+    event.preventDefault();sellItem(button.dataset.fishId);
   });
   saleButton.addEventListener('click',()=>{resetDrag();select(null);sale=!sale;saleButton.setAttribute('aria-pressed',String(sale));saleButton.textContent=sale?'停止出售':'出售';dialog.classList.toggle('selling',sale);defaultHint();});
   tabs.addEventListener('click',event=>{

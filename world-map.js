@@ -1,13 +1,16 @@
 import {configureMobileViewport} from './mobile-viewport.js';
+configureMobileViewport();
 import {restoreQuests} from './quest-rules.js';
 import {mapUnlocked} from './shop-progression.js';
 import {createSaveSlots} from './save-slots.js';
 import {PLAYER_STORAGE_KEY} from './player-storage.js';
 import {assetUrl,releaseVersion} from './release-assets.js';
 import {WORLD_LOCATIONS,WORLD_IMAGE} from './world-map-data.js';
-configureMobileViewport();
+import {cloudAccount} from './account-session.js';
+import {createAccountPanel} from './account-panel.js';
 const root=document.querySelector('#world-map'),viewport=document.querySelector('#world-viewport'),surface=document.querySelector('#world-surface'),image=document.querySelector('#world-image'),card=document.querySelector('#world-preview'),preview=document.querySelector('#world-preview-image'),status=document.querySelector('#world-status');
 let game=null,gamePromise=null,selected=null,busy=false,ready=false,zoom=1,panX=0,panY=0,pinch=null,moved=false;
+createAccountPanel({account:cloudAccount,getRuntime:()=>game});
 const pointers=new Map(),markers=new Map();let unlockedMaps=new Set(['summer-pond']);
 for(const location of WORLD_LOCATIONS){
   const marker=document.createElement('button');marker.type='button';marker.id=location.markerId;marker.className='world-map-point';marker.dataset.mapId=location.id;marker.disabled=true;
@@ -26,8 +29,7 @@ function select(location){
   if(!location)return;
   document.querySelector('#world-location-name').textContent=location.name;document.querySelector('#world-region').textContent=location.region;document.querySelector('#world-entry-fee').textContent=location.entryFee?`入场费：${location.entryFee} 金币`:'免费入场';
   preview.alt=location.name+' 3D场景预览';preview.hidden=false;document.querySelector('#world-preview-fallback').hidden=true;
-  const source=assetUrl(location.preview);if(preview.src!==source)preview.src=source;
-  globalThis.fisherRelease?.preloadMap?.(location.id);
+  globalThis.fisherRelease?.preloadMap?.(location.id);const source=assetUrl(location.preview);if(preview.src!==source)preview.src=source;
 }
 function layout(){
   const box=viewport.getBoundingClientRect(),ratio=(image.naturalWidth||1672)/(image.naturalHeight||941),w=Math.min(box.width-24,(box.height-24)*ratio),h=w/ratio;
@@ -39,7 +41,7 @@ function layout(){
 
 }
 function balance(value,quests){document.querySelector('#world-coins').textContent=value+' 金币';if(quests)syncAccess(quests);}
-function readBalance(){try{const slots=createSaveSlots(),saved=JSON.parse(slots.storage.getItem(PLAYER_STORAGE_KEY)),coins=saved?.storage?.coins;balance(Number.isSafeInteger(coins)&&coins>=0?coins:0,restoreQuests(saved?.storage?.quests));}catch{balance('—');syncAccess(null);}}
+function readBalance(){try{const slots=createSaveSlots({storage:cloudAccount.storage}),saved=JSON.parse(slots.storage.getItem(PLAYER_STORAGE_KEY)),coins=saved?.storage?.coins;balance(Number.isSafeInteger(coins)&&coins>=0?coins:0,restoreQuests(saved?.storage?.quests));}catch{balance('—');syncAccess(null);}}
 function showWorld(){readBalance();root.hidden=false;document.querySelector('#game').classList.add('world-mode');select(null);pointers.clear();pinch=null;layout();say('点击白色光点选择钓点');}
 async function loadGame(){
   if(game)return game;
@@ -47,6 +49,7 @@ async function loadGame(){
   return gamePromise;
 }
 async function run(action){
+  if(!cloudAccount.status().canPlay){say('云存档已暂停，请点击“好友 / 账号”处理同步。');return;}
   if(busy)return;document.querySelector('#world-reload').hidden=true;const destination=selected?.id;if(action==='enter'&&!unlockedMaps.has(destination)){say('钓点尚未解锁');return;}busy=true;enableMarkers();document.querySelector('#world-warehouse').disabled=true;say(action==='enter'?'正在走向钓点…':'正在打开仓库…');
   try{const runtime=await loadGame();if(action==='enter'){await runtime.enter(destination);root.hidden=true;}else runtime.openWarehouse();document.querySelector('#world-reload').hidden=true;say('点击白色光点选择钓点');}
   catch(error){say(error.entryDenied?error.message:'暂时无法加载：'+error.message+'。可重新选择钓点或重新加载。');document.querySelector('#world-reload').hidden=!!error.entryDenied;}
@@ -74,4 +77,5 @@ function endPointer(event){if(!pointers.has(event.pointerId))return;pointers.del
 for(const type of ['pointerup','pointercancel','lostpointercapture'])viewport.addEventListener(type,endPointer);
 window.addEventListener('resize',layout);window.addEventListener('keydown',event=>{if(!root.hidden&&!document.querySelector('dialog[open]')&&event.key==='Escape')select(null);});
 window.worldMap={getState:()=>({screen:root.hidden?'lake':'world',selected:!!selected,selectedMap:selected?.id??null,busy,ready,zoom,panX,panY,gameLoaded:!!game,unlockedMaps:[...unlockedMaps]})};
+await cloudAccount.init();
 document.querySelector('#loading').hidden=true;showWorld();

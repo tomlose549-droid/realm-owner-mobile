@@ -1,15 +1,13 @@
 {
   "name": "realm-owner-mobile",
-  "version": "0.77.1",
+  "version": "0.87.0",
   "private": true,
   "type": "module",
-  "description": "realm owner mobile：触屏钓鱼与轻量加载",
+  "description": "realm owner mobile：同步电脑版0.87.0并保留触屏和轻量加载",
   "scripts": {
     "start": "node server.cjs",
     "test": "node --test tests/*.test.js",
-    "build:images": "python scripts/build-map-images.py",
     "build:release": "node scripts/build-release.cjs",
-    "build": "npm run build:images && npm run build:release",
     "check:release": "node scripts/build-release.cjs --check"
   },
   "dependencies": {
@@ -17,10 +15,15 @@
   },
   "fisherRealm": {
     "modules": [
+      "account-panel.js",
+      "account-session.js",
       "amazon-quality.js",
       "amazon-scene.js",
       "backpack-upgrades.js",
       "cenote-scene.js",
+      "cloud-account.js",
+      "cloud-api.js",
+      "cloud-config.js",
       "equipment-rules.js",
       "fish-data.js",
       "fish-discoveries.js",
@@ -67,6 +70,28 @@
       "refit.js",
       "release-assets.js",
       "render-settings.js",
+      "rendering/amazon/config.js",
+      "rendering/amazon/river-terrain.js",
+      "rendering/amazon/scene.js",
+      "rendering/amazon/vegetation.js",
+      "rendering/amazon/water.js",
+      "rendering/assets.js",
+      "rendering/cenote/config.js",
+      "rendering/cenote/geology.js",
+      "rendering/cenote/habitat.js",
+      "rendering/cenote/life.js",
+      "rendering/cenote/scene.js",
+      "rendering/cenote/skylight.js",
+      "rendering/cenote/water.js",
+      "rendering/config.js",
+      "rendering/performance.js",
+      "rendering/preparation.js",
+      "rendering/resources.js",
+      "rendering/scene.js",
+      "rendering/terrain.js",
+      "rendering/vegetation.js",
+      "rendering/water.js",
+      "rendering/weather.js",
       "save-panel.js",
       "save-slots.js",
       "scene-materials.js",
@@ -74,14 +99,32 @@
       "scene-resources.js",
       "scene-texture-data.js",
       "scene-texture-worker.js",
+      "searcher-panel.js",
+      "searcher-session.js",
+      "searcher.js",
       "shop-progression.js",
       "shop-quests.js",
       "shop.js",
+      "social-panel.js",
       "storage-rules.js",
+      "vendor/addons/libs/basis/basis_transcoder.js",
+      "vendor/addons/libs/ktx-parse.module.js",
+      "vendor/addons/libs/zstddec.module.js",
+      "vendor/addons/loaders/GLTFLoader.js",
+      "vendor/addons/loaders/HDRLoader.js",
+      "vendor/addons/loaders/KTX2Loader.js",
+      "vendor/addons/math/ColorSpaces.js",
+      "vendor/addons/objects/Reflector.js",
+      "vendor/addons/utils/BufferGeometryUtils.js",
+      "vendor/addons/utils/SkeletonUtils.js",
+      "vendor/addons/utils/WorkerPool.js",
       "vendor/three.core.js",
       "vendor/three.module.js",
       "warehouse.js",
       "water-effects.js",
+      "weather-audio.js",
+      "weather-panel.js",
+      "weather-rules.js",
       "world-map-data.js",
       "world-map.js"
     ],
@@ -89,7 +132,32 @@
       "style.css"
     ],
     "preloadImages": [],
+    "searcher": {
+      "entry": "searcher.js",
+      "modules": [
+        "searcher.js",
+        "searcher-session.js",
+        "searcher-panel.js",
+        "cloud-config.js",
+        "cloud-api.js"
+      ],
+      "styles": [
+        "searcher.css"
+      ]
+    },
     "dependencies": {
+      "account-panel.js": [
+        "cloud-api.js",
+        "fish-discoveries.js",
+        "player-storage.js",
+        "save-slots.js",
+        "social-panel.js"
+      ],
+      "account-session.js": [
+        "cloud-account.js",
+        "cloud-api.js",
+        "cloud-config.js"
+      ],
       "amazon-quality.js": [
         "scene-materials.js",
         "vendor/three.module.js"
@@ -108,6 +176,12 @@
         "scene-resources.js",
         "vendor/three.module.js"
       ],
+      "cloud-account.js": [
+        "cloud-api.js",
+        "save-slots.js"
+      ],
+      "cloud-api.js": [],
+      "cloud-config.js": [],
       "equipment-rules.js": [],
       "fish-data.js": [],
       "fish-discoveries.js": [
@@ -123,6 +197,7 @@
       ],
       "fish-help.js": [
         "fish-data.js",
+        "fishing-rules.js",
         "map-registry.js"
       ],
       "fishing-audio.js": [
@@ -192,6 +267,7 @@
         "item-data.js"
       ],
       "main.js": [
+        "account-session.js",
         "fish-data.js",
         "fish-discoveries.js",
         "fish-guide.js",
@@ -211,12 +287,15 @@
         "player-storage.js",
         "release-assets.js",
         "render-settings.js",
+        "rendering/performance.js",
         "save-panel.js",
         "save-slots.js",
         "shop-progression.js",
         "shop.js",
         "vendor/three.module.js",
-        "warehouse.js"
+        "warehouse.js",
+        "weather-panel.js",
+        "weather-rules.js"
       ],
       "map-entry.js": [],
       "map-registry.js": [
@@ -233,8 +312,12 @@
       "map-runtime.js": [
         "map-registry.js",
         "render-settings.js",
+        "rendering/preparation.js",
+        "rendering/weather.js",
         "scene-materials.js",
-        "vendor/three.module.js"
+        "vendor/three.module.js",
+        "weather-audio.js",
+        "weather-rules.js"
       ],
       "map-session.js": [],
       "maps/amazon-confluence-fish.js": [
@@ -259,7 +342,8 @@
       "mobile-viewport.js": [],
       "multi-rod-rules.js": [
         "fish-data.js",
-        "fishing-rules.js"
+        "fishing-rules.js",
+        "item-data.js"
       ],
       "owner-panel.js": [
         "fishing-rules.js",
@@ -290,6 +374,115 @@
       ],
       "release-assets.js": [],
       "render-settings.js": [],
+      "rendering/amazon/config.js": [
+        "maps/amazon-confluence.js"
+      ],
+      "rendering/amazon/river-terrain.js": [
+        "rendering/amazon/config.js",
+        "vendor/addons/utils/BufferGeometryUtils.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/amazon/scene.js": [
+        "rendering/amazon/config.js",
+        "rendering/amazon/river-terrain.js",
+        "rendering/amazon/vegetation.js",
+        "rendering/amazon/water.js",
+        "rendering/scene.js"
+      ],
+      "rendering/amazon/vegetation.js": [
+        "rendering/amazon/config.js",
+        "vendor/addons/utils/BufferGeometryUtils.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/amazon/water.js": [
+        "rendering/amazon/config.js",
+        "vendor/addons/objects/Reflector.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/assets.js": [
+        "release-assets.js",
+        "rendering/resources.js",
+        "vendor/addons/loaders/GLTFLoader.js",
+        "vendor/addons/loaders/HDRLoader.js",
+        "vendor/addons/loaders/KTX2Loader.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/cenote/config.js": [
+        "maps/sac-actun.js"
+      ],
+      "rendering/cenote/geology.js": [
+        "rendering/cenote/config.js",
+        "rendering/cenote/habitat.js",
+        "rendering/cenote/life.js",
+        "rendering/cenote/skylight.js",
+        "vendor/addons/utils/BufferGeometryUtils.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/cenote/habitat.js": [
+        "rendering/cenote/config.js"
+      ],
+      "rendering/cenote/life.js": [
+        "rendering/cenote/config.js",
+        "rendering/cenote/habitat.js",
+        "vendor/addons/utils/BufferGeometryUtils.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/cenote/scene.js": [
+        "rendering/cenote/config.js",
+        "rendering/cenote/geology.js",
+        "rendering/cenote/water.js",
+        "rendering/scene.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/cenote/skylight.js": [
+        "rendering/cenote/config.js",
+        "vendor/addons/utils/BufferGeometryUtils.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/cenote/water.js": [
+        "rendering/cenote/config.js",
+        "vendor/addons/objects/Reflector.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/config.js": [
+        "maps/summer-pond.js"
+      ],
+      "rendering/performance.js": [],
+      "rendering/preparation.js": [],
+      "rendering/resources.js": [],
+      "rendering/scene.js": [
+        "rendering/assets.js",
+        "rendering/config.js",
+        "rendering/resources.js",
+        "rendering/terrain.js",
+        "rendering/vegetation.js",
+        "rendering/water.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/terrain.js": [
+        "maps/summer-pond.js",
+        "rendering/config.js",
+        "vendor/addons/utils/BufferGeometryUtils.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/vegetation.js": [
+        "maps/summer-pond.js",
+        "rendering/config.js",
+        "vendor/addons/utils/BufferGeometryUtils.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/water.js": [
+        "maps/summer-pond.js",
+        "rendering/config.js",
+        "vendor/addons/objects/Reflector.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/weather.js": [
+        "release-assets.js",
+        "rendering/cenote/config.js",
+        "vendor/three.module.js",
+        "weather-rules.js"
+      ],
       "save-panel.js": [
         "item-data.js",
         "save-slots.js"
@@ -310,6 +503,16 @@
       "scene-resources.js": [],
       "scene-texture-data.js": [],
       "scene-texture-worker.js": [],
+      "searcher-panel.js": [],
+      "searcher-session.js": [
+        "cloud-api.js"
+      ],
+      "searcher.js": [
+        "cloud-api.js",
+        "cloud-config.js",
+        "searcher-panel.js",
+        "searcher-session.js"
+      ],
       "shop-progression.js": [
         "fish-data.js"
       ],
@@ -331,6 +534,7 @@
         "shop-progression.js",
         "shop-quests.js"
       ],
+      "social-panel.js": [],
       "storage-rules.js": [
         "backpack-upgrades.js",
         "equipment-rules.js",
@@ -340,6 +544,25 @@
         "redeem-codes.js",
         "shop-progression.js"
       ],
+      "vendor/addons/libs/basis/basis_transcoder.js": [],
+      "vendor/addons/libs/ktx-parse.module.js": [],
+      "vendor/addons/libs/zstddec.module.js": [],
+      "vendor/addons/loaders/GLTFLoader.js": [
+        "vendor/addons/utils/BufferGeometryUtils.js",
+        "vendor/addons/utils/SkeletonUtils.js"
+      ],
+      "vendor/addons/loaders/HDRLoader.js": [],
+      "vendor/addons/loaders/KTX2Loader.js": [
+        "vendor/addons/libs/ktx-parse.module.js",
+        "vendor/addons/libs/zstddec.module.js",
+        "vendor/addons/math/ColorSpaces.js",
+        "vendor/addons/utils/WorkerPool.js"
+      ],
+      "vendor/addons/math/ColorSpaces.js": [],
+      "vendor/addons/objects/Reflector.js": [],
+      "vendor/addons/utils/BufferGeometryUtils.js": [],
+      "vendor/addons/utils/SkeletonUtils.js": [],
+      "vendor/addons/utils/WorkerPool.js": [],
       "vendor/three.core.js": [],
       "vendor/three.module.js": [
         "vendor/three.core.js"
@@ -354,10 +577,19 @@
         "scene-resources.js",
         "vendor/three.module.js"
       ],
+      "weather-audio.js": [
+        "weather-rules.js"
+      ],
+      "weather-panel.js": [
+        "weather-rules.js"
+      ],
+      "weather-rules.js": [],
       "world-map-data.js": [
         "map-entry.js"
       ],
       "world-map.js": [
+        "account-panel.js",
+        "account-session.js",
         "mobile-viewport.js",
         "player-storage.js",
         "quest-rules.js",
@@ -374,35 +606,40 @@
       "sac-actun": "cenote-scene.js"
     },
     "assets": {
+      "account-panel.js": "4a5aabfaccbca123",
+      "account-session.js": "320857e6fafa13c6",
       "amazon-quality.js": "211ca9fab5a1bb86",
-      "amazon-scene.js": "f3a3ff47089a54cc",
+      "amazon-scene.js": "3e1e0b8d7fa6e010",
       "backpack-upgrades.js": "e208e7aa2dc7ddd3",
-      "cenote-scene.js": "6cf4731503566388",
+      "cenote-scene.js": "eff97ecc2f6c9575",
+      "cloud-account.js": "ab682fe792aa0a4e",
+      "cloud-api.js": "dfc2fbec06519ae2",
+      "cloud-config.js": "b634d481901f6746",
       "equipment-rules.js": "12703437b2f67698",
       "fish-data.js": "99a5c8e5b1979771",
       "fish-discoveries.js": "6779a81ed833561a",
       "fish-encounters.js": "e64353eaa8ee5626",
       "fish-guide.js": "74f2f129942ea96b",
-      "fish-help.js": "f2300aa61b536f75",
+      "fish-help.js": "176a63b36492ffc3",
       "fishing-audio.js": "e05ebbcd2c042616",
       "fishing-props.js": "873dc3d55d09b8e7",
-      "fishing-rules.js": "0f4581cdbee7c4ef",
-      "fishing.js": "d8dd424bfe02a461",
-      "flooded-forest-scene.js": "1bb59cb5e60c1204",
+      "fishing-rules.js": "0ab49620cac7bf03",
+      "fishing.js": "8bc5eb30f2e7f30b",
+      "flooded-forest-scene.js": "6d587331be177957",
       "foliage-support.js": "67d5f2c873cfa702",
       "game-time.js": "6f97a81ca37b342c",
       "idle-rod.js": "e65ea6fbf3312f3a",
       "inventory-images.js": "ce9b3a7c2661013f",
       "inventory-rules.js": "62dce4ef88f8cf49",
       "inventory.js": "7aeb04605133839e",
-      "item-card.js": "3bbf3568373071c0",
-      "item-data.js": "6793462185237710",
+      "item-card.js": "5d1a2d4834b7aef6",
+      "item-data.js": "e2915e81f801552b",
       "lure-casting.js": "9a10b00bf3cdfe91",
       "lure-encounters.js": "1913c3a819d157fe",
-      "main.js": "5fd5fd4ed7a7e6ca",
+      "main.js": "6729b4c6d96e795d",
       "map-entry.js": "41c58c41603e2b4d",
-      "map-registry.js": "e21c021ff4ff1d0e",
-      "map-runtime.js": "b360d882be421e29",
+      "map-registry.js": "db9080b8123569c6",
+      "map-runtime.js": "56d2076a5dcf89b0",
       "map-session.js": "608d8385916a38dd",
       "maps/amazon-confluence-fish.js": "3ae7bb69b0658e0f",
       "maps/amazon-confluence.js": "ba707d162e8a6049",
@@ -414,34 +651,74 @@
       "maps/summer-pond.js": "286104f7b19948b5",
       "mobile-controls.js": "f459c7d6572fe586",
       "mobile-viewport.js": "90e9578973cec863",
-      "multi-rod-rules.js": "80f49c2ae339daf2",
-      "owner-panel.js": "597d3aa77145ffa0",
+      "multi-rod-rules.js": "1284da38e886de9e",
+      "owner-panel.js": "ea9b0c1e77c0a363",
       "player-storage.js": "0958f42b687abdb5",
       "pond-boundary.js": "70fdd9944c665470",
-      "pond-scene.js": "3327818c2ffc7bc6",
+      "pond-scene.js": "d16423b7687daa80",
       "quest-rules.js": "f41bd9481361d376",
       "redeem-codes.js": "87e9cbe23bcd665e",
       "refit.js": "03e01f6c2a20404c",
       "release-assets.js": "a2321e973bad171f",
-      "render-settings.js": "ea051be82c700337",
-      "save-panel.js": "38fd45108323e26f",
+      "render-settings.js": "fc068a15b3ca775b",
+      "rendering/amazon/config.js": "e8960c53c1f17c4e",
+      "rendering/amazon/river-terrain.js": "6daab435f46d45bd",
+      "rendering/amazon/scene.js": "58bda30294677c87",
+      "rendering/amazon/vegetation.js": "fcd461f288f26f3e",
+      "rendering/amazon/water.js": "3c6def5f35e7839b",
+      "rendering/assets.js": "357c21d1e8b1a3cf",
+      "rendering/cenote/config.js": "b2241cc1a4ab1261",
+      "rendering/cenote/geology.js": "78f80f6b23adf687",
+      "rendering/cenote/habitat.js": "a3535f171f8710c7",
+      "rendering/cenote/life.js": "8470d90c427a548a",
+      "rendering/cenote/scene.js": "98cea65cdcb2b349",
+      "rendering/cenote/skylight.js": "5a4c9b2a8f7bb334",
+      "rendering/cenote/water.js": "6e893fb09082f193",
+      "rendering/config.js": "917cf7d8c24e5ed7",
+      "rendering/performance.js": "f18549ae27f477be",
+      "rendering/preparation.js": "514ff1b643f97fa8",
+      "rendering/resources.js": "98ec694b4add69a4",
+      "rendering/scene.js": "ca7147886cb977a5",
+      "rendering/terrain.js": "f79b958d4eeaa908",
+      "rendering/vegetation.js": "e665a76c70d2f3cf",
+      "rendering/water.js": "bbf3a52d0801d06c",
+      "rendering/weather.js": "1ed908f3a14062b5",
+      "save-panel.js": "54c9b26ac82d480b",
       "save-slots.js": "13e589827f7c5f9a",
       "scene-materials.js": "e145e33f173d0634",
       "scene-quality.js": "ea0c7ba49cc92938",
       "scene-resources.js": "70f271f167a459e9",
       "scene-texture-data.js": "9244057909b76ae9",
       "scene-texture-worker.js": "2aab9d7fb7762858",
+      "searcher-panel.js": "190170b6929b120e",
+      "searcher-session.js": "ab6bd9a247f00a3b",
+      "searcher.js": "cdaec7c1a8fe7dae",
       "shop-progression.js": "05391374a28e9d04",
       "shop-quests.js": "75c691abfd7e6f8b",
-      "shop.js": "182b8c5058158aa4",
+      "shop.js": "f054eebf71e353a9",
+      "social-panel.js": "081fd5b0826248b8",
       "storage-rules.js": "12403e5db0f6dc23",
+      "vendor/addons/libs/basis/basis_transcoder.js": "8478b5b6d6b74e7d",
+      "vendor/addons/libs/ktx-parse.module.js": "f40c491f6c44dde5",
+      "vendor/addons/libs/zstddec.module.js": "5cbf818e842628a4",
+      "vendor/addons/loaders/GLTFLoader.js": "131c0f78c01d1936",
+      "vendor/addons/loaders/HDRLoader.js": "0986b578f9acd14c",
+      "vendor/addons/loaders/KTX2Loader.js": "3a3233ce34094430",
+      "vendor/addons/math/ColorSpaces.js": "cc35c01c793cd17c",
+      "vendor/addons/objects/Reflector.js": "57836df976f02a47",
+      "vendor/addons/utils/BufferGeometryUtils.js": "9fb63427ce6641fa",
+      "vendor/addons/utils/SkeletonUtils.js": "b1632a703206c3d8",
+      "vendor/addons/utils/WorkerPool.js": "5ac7095fd566bc9a",
       "vendor/three.core.js": "8bf68efebbef2b6f",
       "vendor/three.module.js": "211760950dc7bdde",
-      "warehouse.js": "a77a556a836086b6",
+      "warehouse.js": "4f211b453f2b52a0",
       "water-effects.js": "97b9cd05905f5747",
+      "weather-audio.js": "cc834bbc0075ec22",
+      "weather-panel.js": "1f124d5fe5d5deab",
+      "weather-rules.js": "95c8eb3e1c9a8918",
       "world-map-data.js": "96d7a01747207bb7",
-      "world-map.js": "e0cb5e0a0bea4ed0",
-      "style.css": "f39455a303ce72ba",
+      "world-map.js": "ece2659bdd0f41e3",
+      "style.css": "ef012a80e069985e",
       "map-images/mobile/world.webp": "cf0727fb38a1ecc7",
       "map-images/mobile/okeechobee-preview.webp": "cfe47a81b2fb019e",
       "map-images/mobile/amazon-preview.webp": "e89a1d87484339cd",
@@ -451,5 +728,8 @@
       "audio/line-broken.wav": "5ef762409766dce0",
       "audio/caught.wav": "5cc708b6f9acabec"
     }
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1"
   }
 }

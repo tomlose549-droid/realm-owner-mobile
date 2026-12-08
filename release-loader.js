@@ -20,6 +20,7 @@
       next.searchParams.set('mobile-ui',manifest.version);location.replace(next.href);return;
     }
     const release=manifest.fisherRealm;
+    if(release?.modules?.includes('account-panel.js')&&!document.querySelector('#world-account')){const next=new URL(location.href);if(next.searchParams.get('account-ui')===manifest.version)throw Error('页面缓存未更新，请重新加载，存档已保留。');next.searchParams.set('account-ui',manifest.version);location.replace(next);return;}
     if(release?.modules?.includes('render-settings.js')&&!document.querySelector('#max-fps')){const next=new URL(location.href);if(next.searchParams.get('scene-ui')===manifest.version)throw new Error('页面仍是旧版本，请稍后重试。存档已保留。');next.searchParams.set('scene-ui',manifest.version);location.replace(next.href);return;}
     if(!release||!Array.isArray(release.modules)||!release.modules.includes('main.js')||!Array.isArray(release.styles)||!release.styles.length||!Array.isArray(release.preloadImages))throw new Error('版本资源清单无效。');
     const localPath=path=>{
@@ -34,6 +35,7 @@
     globalThis.fisherRelease=Object.freeze({version:manifest.version,assetUrl,preloadModules,preloadMap:id=>{preloadModules('main.js');preloadModules(release.mapModules?.[id]);}});
     document.querySelector('#game-version').textContent='V'+manifest.version;
     const imports=Object.fromEntries(release.modules.map(path=>[localPath(path).href,assetUrl(path)]));
+    imports.three=assetUrl('vendor/three.module.js');for(const file of release.modules)if(file.startsWith('vendor/addons/'))imports['three/addons/'+file.slice('vendor/addons/'.length)]=assetUrl(file);
     const map=document.createElement('script');map.type='importmap';map.textContent=JSON.stringify({imports});document.head.append(map);
     preloadModules('world-map.js');
     // Do not start rendering until the versioned stylesheet is available.
