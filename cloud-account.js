@@ -146,7 +146,9 @@ export function createCloudAccount({api,storage,tabStorage,uuid=()=>crypto.rando
       let reply;
       try{
         const autoLegacy=!session&&!storage.getItem('realm-owner-mobile-legacy-bound-v1')&&[SAVE_SLOTS_KEY,'realm-owner-mobile-inventory-v1','realm-owner-mobile-discoveries-v1'].some(k=>storage.getItem(k)!==null);
-        const legacy=importLegacy||autoLegacy?createSaveSlots({storage}).snapshot():null;
+        const guest=importLegacy||autoLegacy?createSaveSlots({storage}).snapshot():null;
+        const pristine=guest?.slots.length===1&&same(guest.slots[0].data,{inventory:{version:1,items:[]},discoveries:{version:1,fishIds:[]}});
+        const legacy=importLegacy||!pristine?guest:null;
         const source=legacy?id(storage,LEGACY_SOURCE_KEY):null;
         reply=await api.call('auth',{name,password,device:id(storage,DEVICE_KEY),legacy,source,autoLegacy:!importLegacy&&autoLegacy});
         // Only switch the selected account after the auth/import transaction has succeeded.

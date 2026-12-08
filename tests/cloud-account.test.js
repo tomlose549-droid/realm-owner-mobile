@@ -156,3 +156,5 @@ test('HTTP client validates public-only keys, handles timeouts and returns no ra
 });
 
 test('mobile guest progress is automatically offered without checking manual import',async()=>{const f=fixture(),m=f.make();await m.init();f.change(m,'guest-auto');const before=f.storage.getItem(SAVE_SLOTS_KEY),original=f.api.call;let offered;f.api.call=async(action,p)=>{if(action==='auth')offered=p;return original(action,p);};await m.login({name:'new',password:'001234'});assert.equal(offered.autoLegacy,true);assert.ok(offered.legacy);assert.equal(f.storage.getItem(SAVE_SLOTS_KEY),before);assert.equal(f.docs.get('new').data.slots[0].data.inventory.marker,'guest-auto');});
+
+test('brand-new empty guest uses the server blank save instead of claiming a shared empty fingerprint',async()=>{const f=fixture(),m=f.make();await m.init();createSaveSlots({storage:f.storage});const original=f.api.call;let offered;f.api.call=async(action,p)=>{if(action==='auth')offered=p;return original(action,p);};await m.login({name:'empty',password:'001234'});assert.equal(offered.legacy,null);assert.equal(m.status().phase,'ready');});
