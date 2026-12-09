@@ -1,6 +1,6 @@
 {
   "name": "realm-owner-mobile",
-  "version": "0.87.0",
+  "version": "0.88.0",
   "private": true,
   "type": "module",
   "description": "realm owner mobile：同步电脑版0.87.0并保留触屏和轻量加载",
@@ -37,6 +37,9 @@
       "flooded-forest-scene.js",
       "foliage-support.js",
       "game-time.js",
+      "gift-options.js",
+      "gift-panel.js",
+      "gift-rules.js",
       "idle-rod.js",
       "inventory-images.js",
       "inventory-rules.js",
@@ -92,6 +95,7 @@
       "rendering/vegetation.js",
       "rendering/water.js",
       "rendering/weather.js",
+      "reward-form.js",
       "save-panel.js",
       "save-slots.js",
       "scene-materials.js",
@@ -139,7 +143,14 @@
         "searcher-session.js",
         "searcher-panel.js",
         "cloud-config.js",
-        "cloud-api.js"
+        "cloud-api.js",
+        "reward-form.js",
+        "fish-data.js",
+        "gift-options.js",
+        "quest-rules.js",
+        "shop-progression.js",
+        "redeem-codes.js",
+        "weather-rules.js"
       ],
       "styles": [
         "searcher.css"
@@ -149,6 +160,7 @@
       "account-panel.js": [
         "cloud-api.js",
         "fish-discoveries.js",
+        "gift-rules.js",
         "player-storage.js",
         "save-slots.js",
         "social-panel.js"
@@ -232,6 +244,23 @@
         "maps/amazon-confluence.js"
       ],
       "game-time.js": [],
+      "gift-options.js": [
+        "fish-data.js",
+        "quest-rules.js",
+        "redeem-codes.js",
+        "shop-progression.js",
+        "weather-rules.js"
+      ],
+      "gift-panel.js": [
+        "fish-data.js",
+        "item-card.js"
+      ],
+      "gift-rules.js": [
+        "fish-data.js",
+        "gift-options.js",
+        "redeem-codes.js",
+        "storage-rules.js"
+      ],
       "idle-rod.js": [
         "scene-resources.js",
         "vendor/three.module.js"
@@ -483,6 +512,11 @@
         "vendor/three.module.js",
         "weather-rules.js"
       ],
+      "reward-form.js": [
+        "fish-data.js",
+        "gift-options.js",
+        "weather-rules.js"
+      ],
       "save-panel.js": [
         "item-data.js",
         "save-slots.js"
@@ -503,7 +537,9 @@
       "scene-resources.js": [],
       "scene-texture-data.js": [],
       "scene-texture-worker.js": [],
-      "searcher-panel.js": [],
+      "searcher-panel.js": [
+        "reward-form.js"
+      ],
       "searcher-session.js": [
         "cloud-api.js"
       ],
@@ -534,7 +570,10 @@
         "shop-progression.js",
         "shop-quests.js"
       ],
-      "social-panel.js": [],
+      "social-panel.js": [
+        "gift-panel.js",
+        "gift-rules.js"
+      ],
       "storage-rules.js": [
         "backpack-upgrades.js",
         "equipment-rules.js",
@@ -606,18 +645,18 @@
       "sac-actun": "cenote-scene.js"
     },
     "assets": {
-      "account-panel.js": "4a5aabfaccbca123",
+      "account-panel.js": "f76f611e80311111",
       "account-session.js": "320857e6fafa13c6",
       "amazon-quality.js": "211ca9fab5a1bb86",
       "amazon-scene.js": "3e1e0b8d7fa6e010",
       "backpack-upgrades.js": "e208e7aa2dc7ddd3",
       "cenote-scene.js": "eff97ecc2f6c9575",
-      "cloud-account.js": "ab682fe792aa0a4e",
-      "cloud-api.js": "dfc2fbec06519ae2",
+      "cloud-account.js": "6ec2b201b706d9c0",
+      "cloud-api.js": "0e952335e6a9e3cf",
       "cloud-config.js": "b634d481901f6746",
       "equipment-rules.js": "12703437b2f67698",
       "fish-data.js": "99a5c8e5b1979771",
-      "fish-discoveries.js": "6779a81ed833561a",
+      "fish-discoveries.js": "8f78b41805d61864",
       "fish-encounters.js": "e64353eaa8ee5626",
       "fish-guide.js": "74f2f129942ea96b",
       "fish-help.js": "176a63b36492ffc3",
@@ -628,15 +667,18 @@
       "flooded-forest-scene.js": "6d587331be177957",
       "foliage-support.js": "67d5f2c873cfa702",
       "game-time.js": "6f97a81ca37b342c",
+      "gift-options.js": "021a8a0a04a1658a",
+      "gift-panel.js": "8c20ef781376e6f1",
+      "gift-rules.js": "2d1f6e8521272080",
       "idle-rod.js": "e65ea6fbf3312f3a",
       "inventory-images.js": "ce9b3a7c2661013f",
-      "inventory-rules.js": "62dce4ef88f8cf49",
+      "inventory-rules.js": "e182dad4981f1a02",
       "inventory.js": "7aeb04605133839e",
       "item-card.js": "5d1a2d4834b7aef6",
       "item-data.js": "e2915e81f801552b",
       "lure-casting.js": "9a10b00bf3cdfe91",
       "lure-encounters.js": "1913c3a819d157fe",
-      "main.js": "6729b4c6d96e795d",
+      "main.js": "f350fe3948b2fbad",
       "map-entry.js": "41c58c41603e2b4d",
       "map-registry.js": "db9080b8123569c6",
       "map-runtime.js": "56d2076a5dcf89b0",
@@ -683,21 +725,22 @@
       "rendering/vegetation.js": "e665a76c70d2f3cf",
       "rendering/water.js": "bbf3a52d0801d06c",
       "rendering/weather.js": "1ed908f3a14062b5",
+      "reward-form.js": "ed8e3a8a66eae3c5",
       "save-panel.js": "54c9b26ac82d480b",
-      "save-slots.js": "13e589827f7c5f9a",
+      "save-slots.js": "2e4294833b4af462",
       "scene-materials.js": "e145e33f173d0634",
       "scene-quality.js": "ea0c7ba49cc92938",
       "scene-resources.js": "70f271f167a459e9",
       "scene-texture-data.js": "9244057909b76ae9",
       "scene-texture-worker.js": "2aab9d7fb7762858",
-      "searcher-panel.js": "190170b6929b120e",
-      "searcher-session.js": "ab6bd9a247f00a3b",
+      "searcher-panel.js": "0ee65b467ea3ef69",
+      "searcher-session.js": "f2660ee524bf84dd",
       "searcher.js": "cdaec7c1a8fe7dae",
       "shop-progression.js": "05391374a28e9d04",
       "shop-quests.js": "75c691abfd7e6f8b",
       "shop.js": "f054eebf71e353a9",
-      "social-panel.js": "081fd5b0826248b8",
-      "storage-rules.js": "12403e5db0f6dc23",
+      "social-panel.js": "af5a277abe846a3a",
+      "storage-rules.js": "2deb7a26d6e83449",
       "vendor/addons/libs/basis/basis_transcoder.js": "8478b5b6d6b74e7d",
       "vendor/addons/libs/ktx-parse.module.js": "f40c491f6c44dde5",
       "vendor/addons/libs/zstddec.module.js": "5cbf818e842628a4",
@@ -717,8 +760,8 @@
       "weather-panel.js": "1f124d5fe5d5deab",
       "weather-rules.js": "95c8eb3e1c9a8918",
       "world-map-data.js": "96d7a01747207bb7",
-      "world-map.js": "ece2659bdd0f41e3",
-      "style.css": "ef012a80e069985e",
+      "world-map.js": "c36a2ed26c348ae5",
+      "style.css": "e35a00c0fd4f65e8",
       "map-images/mobile/world.webp": "cf0727fb38a1ecc7",
       "map-images/mobile/okeechobee-preview.webp": "cfe47a81b2fb019e",
       "map-images/mobile/amazon-preview.webp": "e89a1d87484339cd",
