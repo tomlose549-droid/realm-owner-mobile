@@ -1,9 +1,9 @@
 {
   "name": "realm-owner-mobile",
-  "version": "0.88.2",
+  "version": "0.90.0",
   "private": true,
   "type": "module",
-  "description": "realm owner mobile：同步电脑版0.87.0并保留触屏和轻量加载",
+  "description": "realm owner mobile：同步电脑版0.90.0并保留触屏和轻量加载",
   "scripts": {
     "start": "node server.cjs",
     "test": "node --test tests/*.test.js",
@@ -129,11 +129,14 @@
       "weather-audio.js",
       "weather-panel.js",
       "weather-rules.js",
+      "workbench-art.js",
+      "workbench.js",
       "world-map-data.js",
       "world-map.js"
     ],
     "styles": [
-      "style.css"
+      "style.css",
+      "workbench.css"
     ],
     "preloadImages": [],
     "searcher": {
@@ -324,7 +327,8 @@
         "vendor/three.module.js",
         "warehouse.js",
         "weather-panel.js",
-        "weather-rules.js"
+        "weather-rules.js",
+        "workbench.js"
       ],
       "map-entry.js": [],
       "map-registry.js": [
@@ -399,7 +403,8 @@
         "equipment-rules.js",
         "inventory-images.js",
         "item-card.js",
-        "item-data.js"
+        "item-data.js",
+        "workbench.js"
       ],
       "release-assets.js": [],
       "render-settings.js": [],
@@ -623,6 +628,13 @@
         "weather-rules.js"
       ],
       "weather-rules.js": [],
+      "workbench-art.js": [],
+      "workbench.js": [
+        "inventory-images.js",
+        "item-data.js",
+        "release-assets.js",
+        "workbench-art.js"
+      ],
       "world-map-data.js": [
         "map-entry.js"
       ],
@@ -678,8 +690,8 @@
       "item-data.js": "e2915e81f801552b",
       "lure-casting.js": "9a10b00bf3cdfe91",
       "lure-encounters.js": "1913c3a819d157fe",
-      "main.js": "ebc3883a30bdcf82",
-      "map-entry.js": "41c58c41603e2b4d",
+      "main.js": "97f33f34fbb8658c",
+      "map-entry.js": "17c8f2272efce95e",
       "map-registry.js": "db9080b8123569c6",
       "map-runtime.js": "56d2076a5dcf89b0",
       "map-session.js": "608d8385916a38dd",
@@ -700,7 +712,7 @@
       "pond-scene.js": "d16423b7687daa80",
       "quest-rules.js": "f41bd9481361d376",
       "redeem-codes.js": "87e9cbe23bcd665e",
-      "refit.js": "03e01f6c2a20404c",
+      "refit.js": "cc177b2063c3bee8",
       "release-assets.js": "a2321e973bad171f",
       "render-settings.js": "fc068a15b3ca775b",
       "rendering/amazon/config.js": "e8960c53c1f17c4e",
@@ -759,9 +771,12 @@
       "weather-audio.js": "cc834bbc0075ec22",
       "weather-panel.js": "1f124d5fe5d5deab",
       "weather-rules.js": "95c8eb3e1c9a8918",
+      "workbench-art.js": "e0c46061c8c42e57",
+      "workbench.js": "c95b790a37c91d70",
       "world-map-data.js": "96d7a01747207bb7",
-      "world-map.js": "524332dc7397fded",
-      "style.css": "f3289fb747664262",
+      "world-map.js": "0b2bcf70c845c08e",
+      "style.css": "21c15d3e48144555",
+      "workbench.css": "ca2b2edd22314db4",
       "map-images/mobile/world.webp": "cf0727fb38a1ecc7",
       "map-images/mobile/okeechobee-preview.webp": "cfe47a81b2fb019e",
       "map-images/mobile/amazon-preview.webp": "e89a1d87484339cd",
@@ -769,7 +784,9 @@
       "map-images/mobile/sac-actun-preview.webp": "b233bc64d42739b3",
       "audio/hooked.wav": "78c13d9ac33e93cb",
       "audio/line-broken.wav": "5ef762409766dce0",
-      "audio/caught.wav": "5cc708b6f9acabec"
+      "audio/caught.wav": "5cc708b6f9acabec",
+      "audio/lowkey-lofi.mp3": "f92ac161d0e4800b",
+      "workbench/table.png": "47093cfa264836d6"
     }
   },
   "devDependencies": {
