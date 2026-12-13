@@ -1,6 +1,6 @@
 {
   "name": "realm-owner-mobile",
-  "version": "0.94.0",
+  "version": "0.94.1",
   "private": true,
   "type": "module",
   "description": "realm owner mobile：令牌隐藏钓场与彩色乐事收藏物",
@@ -278,8 +278,8 @@
         "weather-rules.js"
       ],
       "gift-panel.js": [
-        "fish-data.js",
-        "item-card.js"
+        "item-card.js",
+        "item-data.js"
       ],
       "gift-rules.js": [
         "fish-data.js",
@@ -768,7 +768,7 @@
       "backpack-upgrades.js": "e208e7aa2dc7ddd3",
       "cenote-scene.js": "eff97ecc2f6c9575",
       "cloud-account.js": "6ec2b201b706d9c0",
-      "cloud-api.js": "38191e6479c33588",
+      "cloud-api.js": "91f30962e1b6c0cc",
       "cloud-config.js": "b634d481901f6746",
       "equipment-rules.js": "12703437b2f67698",
       "fish-data.js": "0fe5c50b3585d16a",
@@ -784,8 +784,8 @@
       "foliage-support.js": "67d5f2c873cfa702",
       "game-time.js": "e6f81685caf40666",
       "gift-options.js": "d5e5c25419883817",
-      "gift-panel.js": "668b429f53780dfa",
-      "gift-rules.js": "2d1f6e8521272080",
+      "gift-panel.js": "6dcd1108f8267ffa",
+      "gift-rules.js": "88f99ec98b22d884",
       "idle-rod.js": "e65ea6fbf3312f3a",
       "inventory-images.js": "c0c84c9b9d2c9dde",
       "inventory-rules.js": "ea2693ddb7248151",
@@ -869,10 +869,10 @@
       "shop-progression.js": "2c69981dc456af07",
       "shop-quests.js": "75c691abfd7e6f8b",
       "shop.js": "d2f0a25ead14cf3a",
-      "snack-items.js": "b29b6334ac24da0a",
+      "snack-items.js": "230b20816cbb7708",
       "snack-scene.js": "d28a802440e2c4b5",
       "social-panel.js": "b1f875bfcc41496d",
-      "storage-rules.js": "14d8484ebf809a81",
+      "storage-rules.js": "1119006730a637ad",
       "token-hold.js": "5d7fb6f93d32bce6",
       "vendor/addons/libs/basis/basis_transcoder.js": "8478b5b6d6b74e7d",
       "vendor/addons/libs/ktx-parse.module.js": "f40c491f6c44dde5",
