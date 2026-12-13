@@ -1,9 +1,9 @@
 {
   "name": "realm-owner-mobile",
-  "version": "0.90.1",
+  "version": "0.93.0",
   "private": true,
   "type": "module",
-  "description": "realm owner mobile：同步电脑版0.90.1并保留触屏和轻量加载",
+  "description": "realm owner mobile：同步电脑版0.93.0头像与名片，保留触屏和轻量加载",
   "scripts": {
     "start": "node server.cjs",
     "test": "node --test tests/*.test.js",
@@ -68,6 +68,7 @@
       "player-storage.js",
       "pond-boundary.js",
       "pond-scene.js",
+      "profile-style.js",
       "quest-rules.js",
       "redeem-codes.js",
       "refit.js",
@@ -394,6 +395,10 @@
         "scene-resources.js",
         "vendor/three.module.js"
       ],
+      "profile-style.js": [
+        "gift-options.js",
+        "release-assets.js"
+      ],
       "quest-rules.js": [
         "fish-data.js",
         "shop-progression.js"
@@ -577,7 +582,8 @@
       ],
       "social-panel.js": [
         "gift-panel.js",
-        "gift-rules.js"
+        "gift-rules.js",
+        "profile-style.js"
       ],
       "storage-rules.js": [
         "backpack-upgrades.js",
@@ -664,12 +670,12 @@
       "backpack-upgrades.js": "e208e7aa2dc7ddd3",
       "cenote-scene.js": "eff97ecc2f6c9575",
       "cloud-account.js": "1d255712cff27d86",
-      "cloud-api.js": "c09d27659d79b7ca",
+      "cloud-api.js": "38191e6479c33588",
       "cloud-config.js": "b634d481901f6746",
       "equipment-rules.js": "12703437b2f67698",
       "fish-data.js": "7ecd275d4c082ba5",
       "fish-discoveries.js": "05b7260759f4cad2",
-      "fish-encounters.js": "e64353eaa8ee5626",
+      "fish-encounters.js": "974f5a17502e80a0",
       "fish-guide.js": "74f2f129942ea96b",
       "fish-help.js": "176a63b36492ffc3",
       "fishing-audio.js": "e05ebbcd2c042616",
@@ -679,7 +685,7 @@
       "flooded-forest-scene.js": "6d587331be177957",
       "foliage-support.js": "67d5f2c873cfa702",
       "game-time.js": "6f97a81ca37b342c",
-      "gift-options.js": "0131a323ff635335",
+      "gift-options.js": "d5e5c25419883817",
       "gift-panel.js": "9d0642ffb5b52814",
       "gift-rules.js": "dcbce6b818add054",
       "idle-rod.js": "e65ea6fbf3312f3a",
@@ -688,9 +694,9 @@
       "inventory.js": "7aeb04605133839e",
       "item-card.js": "5d1a2d4834b7aef6",
       "item-data.js": "e2915e81f801552b",
-      "lure-casting.js": "9a10b00bf3cdfe91",
+      "lure-casting.js": "9f9a6a6fd7a32251",
       "lure-encounters.js": "1913c3a819d157fe",
-      "main.js": "97f33f34fbb8658c",
+      "main.js": "f1a18f66d9ac0a69",
       "map-entry.js": "17c8f2272efce95e",
       "map-registry.js": "db9080b8123569c6",
       "map-runtime.js": "56d2076a5dcf89b0",
@@ -701,7 +707,7 @@
       "maps/amazon-flooded-forest.js": "2558180ea6f7575a",
       "maps/sac-actun-fish.js": "46c2e44dd5197c78",
       "maps/sac-actun.js": "5373e39e441ed487",
-      "maps/summer-pond-fish.js": "fa4d0cbe36159994",
+      "maps/summer-pond-fish.js": "074dfd78384659fa",
       "maps/summer-pond.js": "286104f7b19948b5",
       "mobile-controls.js": "f459c7d6572fe586",
       "mobile-viewport.js": "90e9578973cec863",
@@ -709,7 +715,8 @@
       "owner-panel.js": "ea9b0c1e77c0a363",
       "player-storage.js": "0958f42b687abdb5",
       "pond-boundary.js": "70fdd9944c665470",
-      "pond-scene.js": "d16423b7687daa80",
+      "pond-scene.js": "cfcd33a07451a1e7",
+      "profile-style.js": "3bb3e2424341c823",
       "quest-rules.js": "f41bd9481361d376",
       "redeem-codes.js": "87e9cbe23bcd665e",
       "refit.js": "cc177b2063c3bee8",
@@ -737,7 +744,7 @@
       "rendering/vegetation.js": "e665a76c70d2f3cf",
       "rendering/water.js": "bbf3a52d0801d06c",
       "rendering/weather.js": "1ed908f3a14062b5",
-      "reward-form.js": "45ef8f649d43963b",
+      "reward-form.js": "274a1e218a7f07e8",
       "save-panel.js": "54c9b26ac82d480b",
       "save-slots.js": "97fbf5805cabaa6c",
       "scene-materials.js": "e145e33f173d0634",
@@ -745,13 +752,13 @@
       "scene-resources.js": "70f271f167a459e9",
       "scene-texture-data.js": "9244057909b76ae9",
       "scene-texture-worker.js": "2aab9d7fb7762858",
-      "searcher-panel.js": "b148bb395f46476a",
+      "searcher-panel.js": "c85ee97258ae7e48",
       "searcher-session.js": "113a91fcaac886f9",
       "searcher.js": "180b6b200efbf4bd",
       "shop-progression.js": "05391374a28e9d04",
       "shop-quests.js": "75c691abfd7e6f8b",
-      "shop.js": "f054eebf71e353a9",
-      "social-panel.js": "a3cf7501425cc3cb",
+      "shop.js": "dcfaaebe0cf14979",
+      "social-panel.js": "b1f875bfcc41496d",
       "storage-rules.js": "4e635a92a40704f0",
       "vendor/addons/libs/basis/basis_transcoder.js": "8478b5b6d6b74e7d",
       "vendor/addons/libs/ktx-parse.module.js": "f40c491f6c44dde5",
@@ -775,7 +782,7 @@
       "workbench.js": "c95b790a37c91d70",
       "world-map-data.js": "96d7a01747207bb7",
       "world-map.js": "0b2bcf70c845c08e",
-      "style.css": "21c15d3e48144555",
+      "style.css": "92e000207fd9e0d6",
       "workbench.css": "ca2b2edd22314db4",
       "map-images/mobile/world.webp": "cf0727fb38a1ecc7",
       "map-images/mobile/okeechobee-preview.webp": "cfe47a81b2fb019e",
@@ -786,7 +793,11 @@
       "audio/line-broken.wav": "5ef762409766dce0",
       "audio/caught.wav": "5cc708b6f9acabec",
       "audio/lowkey-lofi.mp3": "f92ac161d0e4800b",
-      "workbench/table.png": "47093cfa264836d6"
+      "workbench/table.png": "47093cfa264836d6",
+      "profile-images/creator-card.jpg": "1933ae836f7ea861",
+      "profile-images/creator.jpg": "0f8da874f714ce98",
+      "profile-images/special-fisher-card.jpg": "06e47ae34855cc5e",
+      "profile-images/special-fisher.jpg": "262e023998433d73"
     }
   },
   "devDependencies": {
