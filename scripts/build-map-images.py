@@ -1,9 +1,9 @@
-"""Build only the five mobile map images; retain all source PNGs and fish art."""
+"""Build only the mobile map images; retain all source PNGs and fish art."""
 from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-NAMES = ['world', 'okeechobee-preview', 'amazon-preview', 'flooded-forest-preview', 'sac-actun-preview']
+NAMES = ['world', 'okeechobee-preview', 'amazon-preview', 'flooded-forest-preview', 'sac-actun-preview', 'bynoe-preview']
 for name in NAMES:
     source = ROOT / 'map-images' / (name + '.png')
     target = ROOT / 'map-images' / 'mobile' / (name + '.webp')

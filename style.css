@@ -382,3 +382,67 @@ dialog:has(>.coin-balance){position:fixed;padding-top:53px}
   #social-profile-name{margin-top:2px;font-size:16px}
   .style-actions{margin:6px 0}
 }
+
+#world-preview.preview-left{left:clamp(16px,2.6vw,38px);right:auto}
+/* Map arrival. Use the same scene still as the selected world marker. */
+#render-loading{z-index:1000;place-items:end start;background:#102d28;isolation:isolate;backdrop-filter:none;overflow:hidden}
+#render-loading::after{content:"";position:absolute;inset:-31%;z-index:-2;background:var(--arrival-image) center 54% / cover no-repeat}
+#render-loading::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,24,21,.52),transparent 90%),linear-gradient(0deg,rgba(4,21,19,.96),rgba(9,28,25,.64) 38%,rgba(7,22,18,.05) 90%);z-index:-1}
+#render-loading .arrival{margin:clamp(20px,7vw,120px);margin-bottom:clamp(24px,8vh,95px);width:min(570px,85vw);padding:0;text-align:left;color:#fffdf0;text-shadow:0 1px 6px #001b17}
+.arrival-kicker,.arrival-row,.arrival-actions{display:flex;align-items:center;gap:12px}
+.arrival-kicker{color:#e3eed2;font-size:12px;letter-spacing:.2em;font-weight:600}
+#arrival-tier{border-left:1px solid #e3eed27a;padding-left:14px;letter-spacing:.1em}
+.arrival h2{width:min(84vw,940px);text-wrap:balance;margin:12px 0 5px;font-size:clamp(26px,3.3vw,54px);line-height:1.23;letter-spacing:.03em}
+#arrival-en{font:italic clamp(18px,1.8vw,28px) Georgia,serif;color:#ece5c8;margin-bottom:clamp(16px,6vh,70px)}
+.arrival-row{justify-content:space-between;flex-wrap:wrap;font-variant-numeric:tabular-nums;font-size:15px}
+#arrival-percent{font-size:22px;font-weight:500}
+#arrival-meter{display:block;appearance:none;border:none;border-radius:5px;overflow:hidden;height:5px;width:100%;margin:12px 0;background:#ffffff38;accent-color:#d7ebad}
+#arrival-meter::-webkit-progress-bar{background:transparent}
+#arrival-meter::-webkit-progress-value{background:#d7ebad;border-radius:5px}
+#arrival-meter::-moz-progress-bar{background:#d7ebad}
+.arrival-detail{font-size:13px;color:#d1e0d5;gap:5px}
+.arrival-actions{margin-top:clamp(12px,4vh,36px);flex-wrap:wrap}
+#render-loading button{font-size:14px;background:#19352faa;border-color:#e5eed777;padding:10px 20px}
+#render-loading button:hover{background:#32574d}
+#render-loading #render-fallback{background:#deedc6;color:#1c3a32;border-color:#deedc6}
+#render-loading #render-fallback:hover{background:#eff8df}
+@media(max-height:470px){#render-loading .arrival{margin:16px 6vw}.arrival h2{font-size:24px}#arrival-en{margin-bottom:12px}}
+
+/* Keep the selected marker reachable for the second tap on a phone. */
+@media(max-width:660px) and (orientation:portrait){
+  #world-preview,#world-preview.preview-left{left:50%;right:auto;transform:translateX(-50%);bottom:72px;width:min(86vw,320px);padding:10px 14px}
+  #world-preview.preview-top{top:86px;bottom:auto}
+  #world-preview-image{max-height:clamp(52px,calc(45dvh - 194px),124px)}
+  #world-preview h2{font-size:16px;margin:3px 28px 6px 0}
+  #world-preview p{line-height:1.35;margin:3px 0}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #world-preview{width:min(33vw,245px);bottom:60px;padding:9px}
+  #world-preview h2{font-size:15px;margin:0 26px 6px 0}
+  #world-preview-image{max-height:26dvh}
+  #world-preview p{line-height:1.3;margin:3px 0}
+  #render-loading .arrival{margin:12px 5vw}
+  #render-loading .arrival h2{margin:5px 0;font-size:21px}
+  #arrival-en,.arrival-actions{margin:6px 0}
+}
+@media(max-width:660px),(max-height:500px){
+  #render-loading button{min-height:44px;padding:8px 12px}
+  .arrival-actions{gap:8px}
+  .arrival-detail{font-size:12px}
+  #world-preview-close{min-height:40px;min-width:40px;top:0;right:0}
+}
+
+@media(max-width:660px){
+  .world-header{left:14px;right:14px;top:max(12px,env(safe-area-inset-top));white-space:nowrap}
+  .world-header p{letter-spacing:1.6px;font-size:8px}
+  .world-header h1{font-size:21px;letter-spacing:3px}
+  .world-tools{display:grid;grid-template-columns:auto auto;gap:3px 8px}
+  .world-tools button{grid-row:1;padding:8px 12px;min-height:42px;font-size:14px}
+  .world-tools span{font-size:11px;text-align:center}
+  .world-zoom{top:86px}
+  #world-preview.preview-top:not([hidden])+.world-zoom{bottom:72px;top:auto}
+  .performance-panel{right:10px;bottom:8px;padding:5px 9px;max-width:calc(100vw - 20px);font-size:10px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .performance-panel{bottom:8px;right:120px;max-width:calc(100vw - 260px);padding:4px 8px;font-size:10px}
+}
