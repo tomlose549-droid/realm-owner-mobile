@@ -1,9 +1,9 @@
 {
   "name": "realm-owner-mobile",
-  "version": "0.90.0",
+  "version": "0.90.1",
   "private": true,
   "type": "module",
-  "description": "realm owner mobile：同步电脑版0.90.0并保留触屏和轻量加载",
+  "description": "realm owner mobile：同步电脑版0.90.1并保留触屏和轻量加载",
   "scripts": {
     "start": "node server.cjs",
     "test": "node --test tests/*.test.js",
@@ -667,7 +667,7 @@
       "cloud-api.js": "c09d27659d79b7ca",
       "cloud-config.js": "b634d481901f6746",
       "equipment-rules.js": "12703437b2f67698",
-      "fish-data.js": "99a5c8e5b1979771",
+      "fish-data.js": "7ecd275d4c082ba5",
       "fish-discoveries.js": "05b7260759f4cad2",
       "fish-encounters.js": "e64353eaa8ee5626",
       "fish-guide.js": "74f2f129942ea96b",
