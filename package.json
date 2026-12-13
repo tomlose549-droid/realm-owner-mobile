@@ -1,9 +1,9 @@
 {
   "name": "realm-owner-mobile",
-  "version": "0.93.0",
+  "version": "0.94.0",
   "private": true,
   "type": "module",
-  "description": "realm owner mobile：拜诺港、地图加载优化与账号装饰",
+  "description": "realm owner mobile：令牌隐藏钓场与彩色乐事收藏物",
   "scripts": {
     "start": "node server.cjs",
     "test": "node --test tests/*.test.js",
@@ -62,6 +62,7 @@
       "maps/bynoe-harbour.js",
       "maps/sac-actun-fish.js",
       "maps/sac-actun.js",
+      "maps/snack-room.js",
       "maps/summer-pond-fish.js",
       "maps/summer-pond.js",
       "mobile-controls.js",
@@ -124,8 +125,11 @@
       "shop-progression.js",
       "shop-quests.js",
       "shop.js",
+      "snack-items.js",
+      "snack-scene.js",
       "social-panel.js",
       "storage-rules.js",
+      "token-hold.js",
       "vendor/addons/libs/basis/basis_transcoder.js",
       "vendor/addons/libs/ktx-parse.module.js",
       "vendor/addons/libs/zstddec.module.js",
@@ -308,7 +312,8 @@
       "item-data.js": [
         "equipment-rules.js",
         "fish-data.js",
-        "redeem-codes.js"
+        "redeem-codes.js",
+        "snack-items.js"
       ],
       "lure-casting.js": [
         "lure-encounters.js"
@@ -333,6 +338,7 @@
         "map-registry.js",
         "map-runtime.js",
         "map-session.js",
+        "maps/snack-room.js",
         "mobile-controls.js",
         "owner-panel.js",
         "player-storage.js",
@@ -344,6 +350,8 @@
         "save-slots.js",
         "shop-progression.js",
         "shop.js",
+        "snack-items.js",
+        "token-hold.js",
         "vendor/three.module.js",
         "warehouse.js",
         "weather-panel.js",
@@ -360,6 +368,7 @@
         "maps/bynoe-harbour.js",
         "maps/sac-actun-fish.js",
         "maps/sac-actun.js",
+        "maps/snack-room.js",
         "maps/summer-pond-fish.js",
         "maps/summer-pond.js"
       ],
@@ -389,6 +398,10 @@
         "fish-encounters.js"
       ],
       "maps/sac-actun.js": [],
+      "maps/snack-room.js": [
+        "fish-data.js",
+        "snack-items.js"
+      ],
       "maps/summer-pond-fish.js": [
         "fish-encounters.js"
       ],
@@ -656,6 +669,10 @@
         "shop-progression.js",
         "shop-quests.js"
       ],
+      "snack-items.js": [],
+      "snack-scene.js": [
+        "vendor/three.module.js"
+      ],
       "social-panel.js": [
         "gift-panel.js",
         "gift-rules.js",
@@ -669,6 +686,9 @@
         "quest-rules.js",
         "redeem-codes.js",
         "shop-progression.js"
+      ],
+      "token-hold.js": [
+        "redeem-codes.js"
       ],
       "vendor/addons/libs/basis/basis_transcoder.js": [],
       "vendor/addons/libs/ktx-parse.module.js": [],
@@ -759,7 +779,7 @@
       "fishing-audio.js": "6ba5e75d269d664d",
       "fishing-props.js": "873dc3d55d09b8e7",
       "fishing-rules.js": "80e06ec03a0ad87f",
-      "fishing.js": "e2688df6bd881233",
+      "fishing.js": "4feb54cbedc1d089",
       "flooded-forest-scene.js": "6d587331be177957",
       "foliage-support.js": "67d5f2c873cfa702",
       "game-time.js": "e6f81685caf40666",
@@ -768,16 +788,16 @@
       "gift-rules.js": "2d1f6e8521272080",
       "idle-rod.js": "e65ea6fbf3312f3a",
       "inventory-images.js": "c0c84c9b9d2c9dde",
-      "inventory-rules.js": "e182dad4981f1a02",
+      "inventory-rules.js": "ea2693ddb7248151",
       "inventory.js": "7aeb04605133839e",
-      "item-card.js": "9f551db1a74fe29a",
-      "item-data.js": "e2915e81f801552b",
+      "item-card.js": "e5452c88c350dc6f",
+      "item-data.js": "c33ca532f58a321b",
       "lure-casting.js": "9f9a6a6fd7a32251",
-      "lure-encounters.js": "1913c3a819d157fe",
-      "main.js": "09356d4993381546",
-      "map-entry.js": "e8c913048ba2c796",
-      "map-registry.js": "71bf7ce1886a29f4",
-      "map-runtime.js": "eea677dff8b62587",
+      "lure-encounters.js": "0ac114a3508c8334",
+      "main.js": "d0b11a868ce4dcdc",
+      "map-entry.js": "009974b4b7fb6b7e",
+      "map-registry.js": "031e50ce3fa38a46",
+      "map-runtime.js": "ce5e9aa6c8ce8b74",
       "map-session.js": "608d8385916a38dd",
       "maps/amazon-confluence-fish.js": "3ae7bb69b0658e0f",
       "maps/amazon-confluence.js": "ba707d162e8a6049",
@@ -786,11 +806,12 @@
       "maps/bynoe-harbour.js": "f44c1f8ccdd0db5e",
       "maps/sac-actun-fish.js": "46c2e44dd5197c78",
       "maps/sac-actun.js": "5373e39e441ed487",
+      "maps/snack-room.js": "8d8360a216cf0427",
       "maps/summer-pond-fish.js": "074dfd78384659fa",
       "maps/summer-pond.js": "286104f7b19948b5",
       "mobile-controls.js": "f459c7d6572fe586",
       "mobile-viewport.js": "90e9578973cec863",
-      "multi-rod-rules.js": "1284da38e886de9e",
+      "multi-rod-rules.js": "e4751060295f9375",
       "owner-panel.js": "ea9b0c1e77c0a363",
       "player-storage.js": "0958f42b687abdb5",
       "pond-boundary.js": "693a46de162659e2",
@@ -847,9 +868,12 @@
       "searcher.js": "09e8b259b2054bc6",
       "shop-progression.js": "2c69981dc456af07",
       "shop-quests.js": "75c691abfd7e6f8b",
-      "shop.js": "dcfaaebe0cf14979",
+      "shop.js": "d2f0a25ead14cf3a",
+      "snack-items.js": "b29b6334ac24da0a",
+      "snack-scene.js": "d28a802440e2c4b5",
       "social-panel.js": "b1f875bfcc41496d",
-      "storage-rules.js": "2deb7a26d6e83449",
+      "storage-rules.js": "14d8484ebf809a81",
+      "token-hold.js": "5d7fb6f93d32bce6",
       "vendor/addons/libs/basis/basis_transcoder.js": "8478b5b6d6b74e7d",
       "vendor/addons/libs/ktx-parse.module.js": "f40c491f6c44dde5",
       "vendor/addons/libs/zstddec.module.js": "5cbf818e842628a4",
@@ -872,7 +896,7 @@
       "workbench.js": "cc80a9ad0ee9a101",
       "world-map-data.js": "16fee58da343325a",
       "world-map.js": "4788d49db31e5713",
-      "style.css": "4fdf8b30a797ff69",
+      "style.css": "cc8e5c18c5f58f4f",
       "workbench.css": "873c8bcb4baa7bf1",
       "map-images/mobile/world.webp": "cf0727fb38a1ecc7",
       "map-images/mobile/okeechobee-preview.webp": "cfe47a81b2fb019e",
