@@ -1,9 +1,9 @@
 {
   "name": "realm-owner-mobile",
-  "version": "0.94.1",
+  "version": "0.95.0",
   "private": true,
   "type": "module",
-  "description": "realm owner mobile：令牌隐藏钓场与彩色乐事收藏物",
+  "description": "realm owner mobile：触屏钓鱼与加载页捞鱼小游戏",
   "scripts": {
     "start": "node server.cjs",
     "test": "node --test tests/*.test.js",
@@ -109,6 +109,7 @@
       "rendering/scene.js",
       "rendering/terrain.js",
       "rendering/vegetation.js",
+      "rendering/waiting-pond.js",
       "rendering/water.js",
       "rendering/weather.js",
       "reward-form.js",
@@ -566,6 +567,7 @@
         "rendering/asset-catalog.js",
         "rendering/asset-queue.js",
         "rendering/map-loading.js",
+        "rendering/waiting-pond.js",
         "world-map-data.js"
       ],
       "rendering/map-loading.js": [
@@ -598,6 +600,9 @@
         "rendering/config.js",
         "vendor/addons/utils/BufferGeometryUtils.js",
         "vendor/three.module.js"
+      ],
+      "rendering/waiting-pond.js": [
+        "release-assets.js"
       ],
       "rendering/water.js": [
         "maps/summer-pond.js",
@@ -747,6 +752,7 @@
         "player-storage.js",
         "quest-rules.js",
         "release-assets.js",
+        "rendering/waiting-pond.js",
         "save-slots.js",
         "shop-progression.js",
         "world-map-data.js"
@@ -794,7 +800,7 @@
       "item-data.js": "c33ca532f58a321b",
       "lure-casting.js": "9f9a6a6fd7a32251",
       "lure-encounters.js": "0ac114a3508c8334",
-      "main.js": "d0b11a868ce4dcdc",
+      "main.js": "f620590c8bcc37e1",
       "map-entry.js": "009974b4b7fb6b7e",
       "map-registry.js": "031e50ce3fa38a46",
       "map-runtime.js": "ce5e9aa6c8ce8b74",
@@ -845,7 +851,7 @@
       "rendering/cenote/skylight.js": "09d2c65a9adbb454",
       "rendering/cenote/water.js": "c6368938fb284b2c",
       "rendering/config.js": "917cf7d8c24e5ed7",
-      "rendering/loading-view.js": "83ed8f2cba53b9d5",
+      "rendering/loading-view.js": "b0ff2a55f7e7fa24",
       "rendering/map-loading.js": "1884e6ee795def99",
       "rendering/performance.js": "f18549ae27f477be",
       "rendering/preparation.js": "514ff1b643f97fa8",
@@ -853,6 +859,7 @@
       "rendering/scene.js": "38ab77e1a6de9502",
       "rendering/terrain.js": "f79b958d4eeaa908",
       "rendering/vegetation.js": "07a4708621dc3ea7",
+      "rendering/waiting-pond.js": "de215d6b33e76f46",
       "rendering/water.js": "bbf3a52d0801d06c",
       "rendering/weather.js": "73568d7d4ea33d93",
       "reward-form.js": "274a1e218a7f07e8",
@@ -895,8 +902,8 @@
       "workbench-art.js": "1bc07d129d6052ae",
       "workbench.js": "cc80a9ad0ee9a101",
       "world-map-data.js": "16fee58da343325a",
-      "world-map.js": "4788d49db31e5713",
-      "style.css": "cc8e5c18c5f58f4f",
+      "world-map.js": "0b249409464dab57",
+      "style.css": "af80958d3ae7fc25",
       "workbench.css": "873c8bcb4baa7bf1",
       "map-images/mobile/world.webp": "cf0727fb38a1ecc7",
       "map-images/mobile/okeechobee-preview.webp": "cfe47a81b2fb019e",
