@@ -1,6 +1,6 @@
 {
   "name": "realm-owner-mobile",
-  "version": "0.95.1",
+  "version": "0.95.2",
   "private": true,
   "type": "module",
   "description": "realm owner mobile：触屏钓鱼与加载页捞鱼小游戏",
@@ -78,6 +78,8 @@
       "refit.js",
       "release-assets.js",
       "render-settings.js",
+      "rendering/amazon/classic-backwater.js",
+      "rendering/amazon/classic-grove.js",
       "rendering/amazon/config.js",
       "rendering/amazon/river-terrain.js",
       "rendering/amazon/scene.js",
@@ -87,12 +89,15 @@
       "rendering/asset-queue.js",
       "rendering/asset-store.js",
       "rendering/assets.js",
+      "rendering/bynoe/classic-models.js",
+      "rendering/bynoe/classic-water.js",
       "rendering/bynoe/classic.js",
       "rendering/bynoe/config.js",
       "rendering/bynoe/scene.js",
       "rendering/bynoe/terrain.js",
       "rendering/bynoe/vegetation.js",
       "rendering/bynoe/water.js",
+      "rendering/cenote/classic-landscape.js",
       "rendering/cenote/config.js",
       "rendering/cenote/geology.js",
       "rendering/cenote/habitat.js",
@@ -104,6 +109,7 @@
       "rendering/loading-view.js",
       "rendering/map-loading.js",
       "rendering/performance.js",
+      "rendering/pond-grove.js",
       "rendering/preparation.js",
       "rendering/resources.js",
       "rendering/scene.js",
@@ -198,9 +204,9 @@
         "vendor/three.module.js"
       ],
       "amazon-scene.js": [
-        "amazon-quality.js",
-        "foliage-support.js",
         "maps/amazon-confluence.js",
+        "rendering/amazon/classic-backwater.js",
+        "rendering/amazon/classic-grove.js",
         "scene-resources.js",
         "vendor/three.module.js"
       ],
@@ -211,7 +217,7 @@
       "backpack-upgrades.js": [],
       "cenote-scene.js": [
         "maps/sac-actun.js",
-        "scene-quality.js",
+        "rendering/cenote/classic-landscape.js",
         "scene-resources.js",
         "vendor/three.module.js"
       ],
@@ -426,7 +432,7 @@
       ],
       "pond-scene.js": [
         "maps/summer-pond.js",
-        "scene-quality.js",
+        "rendering/pond-grove.js",
         "scene-resources.js",
         "vendor/three.module.js"
       ],
@@ -448,6 +454,15 @@
       ],
       "release-assets.js": [],
       "render-settings.js": [],
+      "rendering/amazon/classic-backwater.js": [
+        "foliage-support.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/amazon/classic-grove.js": [
+        "foliage-support.js",
+        "maps/amazon-confluence.js",
+        "vendor/three.module.js"
+      ],
       "rendering/amazon/config.js": [
         "maps/amazon-confluence.js"
       ],
@@ -491,7 +506,18 @@
         "vendor/addons/loaders/KTX2Loader.js",
         "vendor/three.module.js"
       ],
+      "rendering/bynoe/classic-models.js": [
+        "rendering/bynoe/config.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/bynoe/classic-water.js": [
+        "rendering/bynoe/config.js",
+        "vendor/addons/objects/Reflector.js",
+        "vendor/three.module.js"
+      ],
       "rendering/bynoe/classic.js": [
+        "rendering/bynoe/classic-models.js",
+        "rendering/bynoe/classic-water.js",
         "rendering/bynoe/config.js",
         "rendering/bynoe/terrain.js",
         "rendering/resources.js",
@@ -520,6 +546,10 @@
       "rendering/bynoe/water.js": [
         "rendering/bynoe/config.js",
         "vendor/addons/objects/Reflector.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/cenote/classic-landscape.js": [
+        "maps/sac-actun.js",
         "vendor/three.module.js"
       ],
       "rendering/cenote/config.js": [
@@ -578,6 +608,9 @@
         "rendering/asset-store.js"
       ],
       "rendering/performance.js": [],
+      "rendering/pond-grove.js": [
+        "vendor/three.module.js"
+      ],
       "rendering/preparation.js": [],
       "rendering/resources.js": [],
       "rendering/scene.js": [
@@ -769,10 +802,10 @@
       "account-panel.js": "f76f611e80311111",
       "account-session.js": "320857e6fafa13c6",
       "amazon-quality.js": "211ca9fab5a1bb86",
-      "amazon-scene.js": "3e1e0b8d7fa6e010",
+      "amazon-scene.js": "f01efb6ac050ce8b",
       "asset-worker.js": "0632b02187371f7b",
       "backpack-upgrades.js": "e208e7aa2dc7ddd3",
-      "cenote-scene.js": "eff97ecc2f6c9575",
+      "cenote-scene.js": "960a3bd4af146d19",
       "cloud-account.js": "6ec2b201b706d9c0",
       "cloud-api.js": "91f30962e1b6c0cc",
       "cloud-config.js": "b634d481901f6746",
@@ -802,8 +835,8 @@
       "lure-encounters.js": "0ac114a3508c8334",
       "main.js": "426c7fca4e71f156",
       "map-entry.js": "009974b4b7fb6b7e",
-      "map-registry.js": "031e50ce3fa38a46",
-      "map-runtime.js": "6c7e0fe0137162ef",
+      "map-registry.js": "f16e5c03ff8087f1",
+      "map-runtime.js": "deaf0e12daa49656",
       "map-session.js": "608d8385916a38dd",
       "maps/amazon-confluence-fish.js": "3ae7bb69b0658e0f",
       "maps/amazon-confluence.js": "ba707d162e8a6049",
@@ -821,13 +854,15 @@
       "owner-panel.js": "ea9b0c1e77c0a363",
       "player-storage.js": "0958f42b687abdb5",
       "pond-boundary.js": "693a46de162659e2",
-      "pond-scene.js": "cfcd33a07451a1e7",
+      "pond-scene.js": "3443313a475251d4",
       "profile-style.js": "79c630ce04e43c0b",
       "quest-rules.js": "f41bd9481361d376",
       "redeem-codes.js": "87e9cbe23bcd665e",
       "refit.js": "99fc7dad002f7086",
       "release-assets.js": "a2321e973bad171f",
       "render-settings.js": "fc068a15b3ca775b",
+      "rendering/amazon/classic-backwater.js": "998804fe5cfa82cb",
+      "rendering/amazon/classic-grove.js": "26cc72ecaebe3a25",
       "rendering/amazon/config.js": "f480039226fd5909",
       "rendering/amazon/river-terrain.js": "c40c909f55565589",
       "rendering/amazon/scene.js": "f1d4269afac44a2c",
@@ -837,12 +872,15 @@
       "rendering/asset-queue.js": "c0f70f66e2d2f22c",
       "rendering/asset-store.js": "07f922fdd1ebae4e",
       "rendering/assets.js": "3bedc4ff0e98798c",
-      "rendering/bynoe/classic.js": "c5389880b685c174",
+      "rendering/bynoe/classic-models.js": "e4478034252f23b5",
+      "rendering/bynoe/classic-water.js": "c9b585ef2fefe5a6",
+      "rendering/bynoe/classic.js": "af8cb8de0a0be9c3",
       "rendering/bynoe/config.js": "d7477c35328e1fde",
       "rendering/bynoe/scene.js": "d9542f7f0c66daf4",
       "rendering/bynoe/terrain.js": "b103bff566263ca2",
       "rendering/bynoe/vegetation.js": "0dba9025c9186312",
       "rendering/bynoe/water.js": "ac63f28fb93d2085",
+      "rendering/cenote/classic-landscape.js": "68e17ca7694813ff",
       "rendering/cenote/config.js": "14d3abb9c9b61d07",
       "rendering/cenote/geology.js": "df17c8737ea6136a",
       "rendering/cenote/habitat.js": "168861552d50c73f",
@@ -854,6 +892,7 @@
       "rendering/loading-view.js": "b0ff2a55f7e7fa24",
       "rendering/map-loading.js": "1884e6ee795def99",
       "rendering/performance.js": "f18549ae27f477be",
+      "rendering/pond-grove.js": "e67f851ee411e39b",
       "rendering/preparation.js": "514ff1b643f97fa8",
       "rendering/resources.js": "98ec694b4add69a4",
       "rendering/scene.js": "38ab77e1a6de9502",
