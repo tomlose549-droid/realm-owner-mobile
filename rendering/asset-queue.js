@@ -14,7 +14,10 @@ async function download(path,signal,update){
     signal.throwIfAborted();
     const timeout=new AbortController(),abort=()=>timeout.abort();
     signal.addEventListener('abort',abort,{once:true});
-    const timer=setTimeout(abort,12000);
+    // Slow mobile links can take over 12s to finish an HDR or a KTX2.
+    // Stop stalled transfers, while keeping an absolute bound on previews.
+    let timer=setTimeout(abort,12000);
+    const limit=setTimeout(abort,45000);
     let status=0;
     try{
       const response=await fetch(assetUrl(path),{signal:timeout.signal,cache:attempt?'reload':'default'});
@@ -26,6 +29,10 @@ async function download(path,signal,update){
       while(true){
         const {done,value}=await reader.read();
         if(done)break;
+        if(value.length){
+          clearTimeout(timer);
+          timer=setTimeout(abort,12000);
+        }
         chunks.push(value);
         size+=value.length;
         update(size,value.length);
@@ -41,6 +48,7 @@ async function download(path,signal,update){
       await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)));
     }finally{
       clearTimeout(timer);
+      clearTimeout(limit);
       signal.removeEventListener('abort',abort);
     }
   }

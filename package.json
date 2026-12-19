@@ -1,6 +1,6 @@
 {
   "name": "realm-owner-mobile",
-  "version": "0.95.2",
+  "version": "0.99.0",
   "private": true,
   "type": "module",
   "description": "realm owner mobile：触屏钓鱼与加载页捞鱼小游戏",
@@ -81,6 +81,8 @@
       "rendering/amazon/classic-backwater.js",
       "rendering/amazon/classic-grove.js",
       "rendering/amazon/config.js",
+      "rendering/amazon/forest.js",
+      "rendering/amazon/river-life.js",
       "rendering/amazon/river-terrain.js",
       "rendering/amazon/scene.js",
       "rendering/amazon/vegetation.js",
@@ -102,10 +104,16 @@
       "rendering/cenote/geology.js",
       "rendering/cenote/habitat.js",
       "rendering/cenote/life.js",
+      "rendering/cenote/minnows.js",
       "rendering/cenote/scene.js",
       "rendering/cenote/skylight.js",
       "rendering/cenote/water.js",
       "rendering/config.js",
+      "rendering/lake-film.js",
+      "rendering/lake-habitat.js",
+      "rendering/lake-meadow.js",
+      "rendering/lake-tackle.js",
+      "rendering/lake-woodland.js",
       "rendering/loading-view.js",
       "rendering/map-loading.js",
       "rendering/performance.js",
@@ -138,8 +146,10 @@
       "storage-rules.js",
       "token-hold.js",
       "vendor/addons/libs/basis/basis_transcoder.js",
+      "vendor/addons/libs/draco/gltf/draco_wasm_wrapper.js",
       "vendor/addons/libs/ktx-parse.module.js",
       "vendor/addons/libs/zstddec.module.js",
+      "vendor/addons/loaders/DRACOLoader.js",
       "vendor/addons/loaders/GLTFLoader.js",
       "vendor/addons/loaders/HDRLoader.js",
       "vendor/addons/loaders/KTX2Loader.js",
@@ -466,13 +476,26 @@
       "rendering/amazon/config.js": [
         "maps/amazon-confluence.js"
       ],
+      "rendering/amazon/forest.js": [
+        "maps/amazon-flooded-forest.js",
+        "rendering/amazon/scene.js"
+      ],
+      "rendering/amazon/river-life.js": [
+        "rendering/amazon/config.js",
+        "rendering/lake-habitat.js",
+        "rendering/resources.js",
+        "vendor/three.module.js"
+      ],
       "rendering/amazon/river-terrain.js": [
         "rendering/amazon/config.js",
+        "rendering/lake-woodland.js",
         "vendor/addons/utils/BufferGeometryUtils.js",
         "vendor/three.module.js"
       ],
       "rendering/amazon/scene.js": [
+        "maps/amazon-confluence.js",
         "rendering/amazon/config.js",
+        "rendering/amazon/river-life.js",
         "rendering/amazon/river-terrain.js",
         "rendering/amazon/vegetation.js",
         "rendering/amazon/water.js",
@@ -480,12 +503,12 @@
       ],
       "rendering/amazon/vegetation.js": [
         "rendering/amazon/config.js",
-        "vendor/addons/utils/BufferGeometryUtils.js",
+        "rendering/lake-woodland.js",
         "vendor/three.module.js"
       ],
       "rendering/amazon/water.js": [
         "rendering/amazon/config.js",
-        "vendor/addons/objects/Reflector.js",
+        "rendering/water.js",
         "vendor/three.module.js"
       ],
       "rendering/asset-catalog.js": [],
@@ -569,12 +592,18 @@
       "rendering/cenote/life.js": [
         "rendering/cenote/config.js",
         "rendering/cenote/habitat.js",
+        "rendering/lake-woodland.js",
         "vendor/addons/utils/BufferGeometryUtils.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/cenote/minnows.js": [
+        "rendering/resources.js",
         "vendor/three.module.js"
       ],
       "rendering/cenote/scene.js": [
         "rendering/cenote/config.js",
         "rendering/cenote/geology.js",
+        "rendering/cenote/minnows.js",
         "rendering/cenote/water.js",
         "rendering/scene.js",
         "vendor/three.module.js"
@@ -586,11 +615,37 @@
       ],
       "rendering/cenote/water.js": [
         "rendering/cenote/config.js",
-        "vendor/addons/objects/Reflector.js",
+        "rendering/cenote/habitat.js",
+        "rendering/water.js",
         "vendor/three.module.js"
       ],
       "rendering/config.js": [
         "maps/summer-pond.js"
+      ],
+      "rendering/lake-film.js": [
+        "vendor/three.module.js"
+      ],
+      "rendering/lake-habitat.js": [
+        "rendering/config.js",
+        "rendering/resources.js",
+        "vendor/three.module.js",
+        "weather-rules.js"
+      ],
+      "rendering/lake-meadow.js": [
+        "maps/summer-pond.js",
+        "rendering/config.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/lake-tackle.js": [
+        "rendering/resources.js",
+        "vendor/addons/loaders/DRACOLoader.js",
+        "vendor/three.module.js"
+      ],
+      "rendering/lake-woodland.js": [
+        "maps/summer-pond.js",
+        "rendering/config.js",
+        "rendering/lake-meadow.js",
+        "vendor/three.module.js"
       ],
       "rendering/loading-view.js": [
         "release-assets.js",
@@ -616,6 +671,7 @@
       "rendering/scene.js": [
         "rendering/assets.js",
         "rendering/config.js",
+        "rendering/lake-meadow.js",
         "rendering/resources.js",
         "rendering/terrain.js",
         "rendering/vegetation.js",
@@ -631,6 +687,7 @@
       "rendering/vegetation.js": [
         "maps/summer-pond.js",
         "rendering/config.js",
+        "rendering/lake-woodland.js",
         "vendor/addons/utils/BufferGeometryUtils.js",
         "vendor/three.module.js"
       ],
@@ -729,8 +786,12 @@
         "redeem-codes.js"
       ],
       "vendor/addons/libs/basis/basis_transcoder.js": [],
+      "vendor/addons/libs/draco/gltf/draco_wasm_wrapper.js": [],
       "vendor/addons/libs/ktx-parse.module.js": [],
       "vendor/addons/libs/zstddec.module.js": [],
+      "vendor/addons/loaders/DRACOLoader.js": [
+        "vendor/three.module.js"
+      ],
       "vendor/addons/loaders/GLTFLoader.js": [
         "vendor/addons/utils/BufferGeometryUtils.js",
         "vendor/addons/utils/SkeletonUtils.js"
@@ -818,14 +879,14 @@
       "fishing-audio.js": "6ba5e75d269d664d",
       "fishing-props.js": "873dc3d55d09b8e7",
       "fishing-rules.js": "80e06ec03a0ad87f",
-      "fishing.js": "4feb54cbedc1d089",
+      "fishing.js": "f57eb1f08604b2b4",
       "flooded-forest-scene.js": "6d587331be177957",
       "foliage-support.js": "67d5f2c873cfa702",
       "game-time.js": "e6f81685caf40666",
       "gift-options.js": "d5e5c25419883817",
       "gift-panel.js": "6dcd1108f8267ffa",
       "gift-rules.js": "88f99ec98b22d884",
-      "idle-rod.js": "e65ea6fbf3312f3a",
+      "idle-rod.js": "9d85b5209d89ec35",
       "inventory-images.js": "c0c84c9b9d2c9dde",
       "inventory-rules.js": "ea2693ddb7248151",
       "inventory.js": "7aeb04605133839e",
@@ -833,10 +894,10 @@
       "item-data.js": "c33ca532f58a321b",
       "lure-casting.js": "9f9a6a6fd7a32251",
       "lure-encounters.js": "0ac114a3508c8334",
-      "main.js": "426c7fca4e71f156",
+      "main.js": "30a9bc3a18823886",
       "map-entry.js": "009974b4b7fb6b7e",
-      "map-registry.js": "f16e5c03ff8087f1",
-      "map-runtime.js": "deaf0e12daa49656",
+      "map-registry.js": "bd8dc7809129cbb4",
+      "map-runtime.js": "a18e9b2f7d205487",
       "map-session.js": "608d8385916a38dd",
       "maps/amazon-confluence-fish.js": "3ae7bb69b0658e0f",
       "maps/amazon-confluence.js": "ba707d162e8a6049",
@@ -863,13 +924,15 @@
       "render-settings.js": "fc068a15b3ca775b",
       "rendering/amazon/classic-backwater.js": "998804fe5cfa82cb",
       "rendering/amazon/classic-grove.js": "26cc72ecaebe3a25",
-      "rendering/amazon/config.js": "f480039226fd5909",
-      "rendering/amazon/river-terrain.js": "c40c909f55565589",
-      "rendering/amazon/scene.js": "f1d4269afac44a2c",
-      "rendering/amazon/vegetation.js": "ca072572a918d8aa",
-      "rendering/amazon/water.js": "d09125e552460e30",
-      "rendering/asset-catalog.js": "39206c64ac6eda70",
-      "rendering/asset-queue.js": "c0f70f66e2d2f22c",
+      "rendering/amazon/config.js": "fa3a4fb262d3e4f3",
+      "rendering/amazon/forest.js": "e70cc3513ba3fd69",
+      "rendering/amazon/river-life.js": "eedb95fce0a9ca01",
+      "rendering/amazon/river-terrain.js": "e5f547b32fe389f7",
+      "rendering/amazon/scene.js": "283157a7a5a2ab1d",
+      "rendering/amazon/vegetation.js": "761dfe2e8b6989e6",
+      "rendering/amazon/water.js": "66f06f311e952cbb",
+      "rendering/asset-catalog.js": "d22332f6078d03ef",
+      "rendering/asset-queue.js": "68eac02dad32bd0d",
       "rendering/asset-store.js": "07f922fdd1ebae4e",
       "rendering/assets.js": "3bedc4ff0e98798c",
       "rendering/bynoe/classic-models.js": "e4478034252f23b5",
@@ -881,26 +944,32 @@
       "rendering/bynoe/vegetation.js": "0dba9025c9186312",
       "rendering/bynoe/water.js": "ac63f28fb93d2085",
       "rendering/cenote/classic-landscape.js": "68e17ca7694813ff",
-      "rendering/cenote/config.js": "14d3abb9c9b61d07",
-      "rendering/cenote/geology.js": "df17c8737ea6136a",
-      "rendering/cenote/habitat.js": "168861552d50c73f",
-      "rendering/cenote/life.js": "fee88837ce1b58b3",
-      "rendering/cenote/scene.js": "d8623e3f24d11ba3",
-      "rendering/cenote/skylight.js": "09d2c65a9adbb454",
-      "rendering/cenote/water.js": "c6368938fb284b2c",
+      "rendering/cenote/config.js": "c0bbb88e9de49aaa",
+      "rendering/cenote/geology.js": "c9729c85e5a1f943",
+      "rendering/cenote/habitat.js": "8a79b46c3c2b6ae4",
+      "rendering/cenote/life.js": "e1f4931cd02a07d4",
+      "rendering/cenote/minnows.js": "ff723a175ac50464",
+      "rendering/cenote/scene.js": "17fdf55cdbe2dd18",
+      "rendering/cenote/skylight.js": "0b9a448cd1e6ba24",
+      "rendering/cenote/water.js": "ac5682028937f708",
       "rendering/config.js": "917cf7d8c24e5ed7",
+      "rendering/lake-film.js": "22895305e066024a",
+      "rendering/lake-habitat.js": "73b657ade1df7546",
+      "rendering/lake-meadow.js": "939c96a28ec994c6",
+      "rendering/lake-tackle.js": "325b355100f5347c",
+      "rendering/lake-woodland.js": "c1c6440e97b3f70a",
       "rendering/loading-view.js": "b0ff2a55f7e7fa24",
-      "rendering/map-loading.js": "1884e6ee795def99",
+      "rendering/map-loading.js": "58a7722b8a50f6f4",
       "rendering/performance.js": "f18549ae27f477be",
       "rendering/pond-grove.js": "e67f851ee411e39b",
       "rendering/preparation.js": "514ff1b643f97fa8",
       "rendering/resources.js": "98ec694b4add69a4",
-      "rendering/scene.js": "38ab77e1a6de9502",
+      "rendering/scene.js": "c441cc5c4b23d30f",
       "rendering/terrain.js": "f79b958d4eeaa908",
-      "rendering/vegetation.js": "07a4708621dc3ea7",
+      "rendering/vegetation.js": "2038300f9ce2759a",
       "rendering/waiting-pond.js": "da41bf34def34fab",
-      "rendering/water.js": "bbf3a52d0801d06c",
-      "rendering/weather.js": "73568d7d4ea33d93",
+      "rendering/water.js": "c602e1af54a47df4",
+      "rendering/weather.js": "4f5c5326f580700b",
       "reward-form.js": "274a1e218a7f07e8",
       "save-panel.js": "29868ae15ca78698",
       "save-slots.js": "2e4294833b4af462",
@@ -921,8 +990,10 @@
       "storage-rules.js": "1119006730a637ad",
       "token-hold.js": "5d7fb6f93d32bce6",
       "vendor/addons/libs/basis/basis_transcoder.js": "8478b5b6d6b74e7d",
+      "vendor/addons/libs/draco/gltf/draco_wasm_wrapper.js": "8bb2952d2ba7d67e",
       "vendor/addons/libs/ktx-parse.module.js": "f40c491f6c44dde5",
       "vendor/addons/libs/zstddec.module.js": "5cbf818e842628a4",
+      "vendor/addons/loaders/DRACOLoader.js": "692798b027be4fe2",
       "vendor/addons/loaders/GLTFLoader.js": "131c0f78c01d1936",
       "vendor/addons/loaders/HDRLoader.js": "0986b578f9acd14c",
       "vendor/addons/loaders/KTX2Loader.js": "3a3233ce34094430",
@@ -945,10 +1016,10 @@
       "style.css": "ade5a72dd6a64eca",
       "workbench.css": "873c8bcb4baa7bf1",
       "map-images/mobile/world.webp": "cf0727fb38a1ecc7",
-      "map-images/mobile/okeechobee-preview.webp": "cfe47a81b2fb019e",
-      "map-images/mobile/amazon-preview.webp": "e89a1d87484339cd",
-      "map-images/mobile/flooded-forest-preview.webp": "185b24c12873e5f5",
-      "map-images/mobile/sac-actun-preview.webp": "b233bc64d42739b3",
+      "map-images/mobile/okeechobee-preview.webp": "7b63915dbf42bb28",
+      "map-images/mobile/amazon-preview.webp": "f8b5035c06941737",
+      "map-images/mobile/flooded-forest-preview.webp": "9aaa32978c676baf",
+      "map-images/mobile/sac-actun-preview.webp": "d2ee2f71381ae843",
       "map-images/mobile/bynoe-preview.webp": "5af1893e915b3395",
       "audio/hooked.wav": "78c13d9ac33e93cb",
       "audio/line-broken.wav": "5ef762409766dce0",

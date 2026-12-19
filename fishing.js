@@ -57,6 +57,7 @@ export function createFishing({scene,camera,player,mapContext,ownerState={fishNa
   if(reflectionHidden){props.hide();idleRod.visible=false;}
  }
  return {key,pointerMove,pointerDown,mouseButtons,release,view,update,updateDistanceLabel,
+  presentation:()=>({props,s:session}),
   inputState:()=>round.state,canTouchCast:()=>!round.selected&&round.rods.length<3&&round.state!=='casting',
   touchReel(held){if(!disposed&&round.state==='fighting')session.setReeling(held,now());},
   touchTurn(dx){if(!disposed&&round.state==='fighting')session.setRodYaw(session.rodYaw-dx*.006,now());},

@@ -12,7 +12,6 @@ test('asset catalog matches the checked-out maps, renderer LOD groups and binary
     assert.deepEqual(assetPlan(id,'low'),[]);
     for(const quality of ['medium','high']){
       const paths=assetPlan(id,quality);
-      if(id==='amazon-flooded-forest'){assert.deepEqual(paths,[]);continue;}
       assert.deepEqual(paths.slice(0,2),decoder);
       assert.equal(paths[2],'map-assets/'+id+'/manifest.json');
       assert.equal(paths.length,new Set(paths).size);
@@ -62,4 +61,23 @@ test('bounded memory evicts the oldest encoded data and recovers after a failed 
   assert.equal(queue.inspect('a').ready,false);
   assert.equal(queue.inspect('b').ready,true);
   assert.equal(attempts,3);
+});
+
+test('a slow mobile transfer can make progress beyond 12 seconds without restarting',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  let requests=0;
+  t.mock.method(globalThis,'fetch',async (_url,{signal})=>{
+    requests++;
+    let part=0;
+    return {ok:true,status:200,body:{getReader:()=>({read:async()=>{
+      if(part===3)return {done:true};
+      t.mock.timers.tick(6000);
+      assert.equal(signal.aborted,false);
+      return {done:false,value:new Uint8Array([++part])};
+    }})}};
+  });
+  const queue=createQueue({load:async (path,download)=>({bytes:await download()})});
+  const bytes=await queue.get('test-slow.ktx2');
+  assert.deepEqual([...new Uint8Array(bytes)],[1,2,3]);
+  assert.equal(requests,1);
 });
