@@ -20,8 +20,9 @@ export async function createRealistic({renderer,camera,quality,progress,signal,p
  // equirectangular source to Three here would allocate a second generator
  // and leave its convolution planes and scratch target on the shared renderer.
  sky.mapping=THREE.EquirectangularReflectionMapping;
- scene.background=visual?.habitat?env.texture:sky;
- scene.environment=env.texture;scene.environmentIntensity=visual?.lighting?.environment??.65;scene.backgroundIntensity=.85;scene.backgroundBlurriness=visual?.025:0;scene.backgroundRotation.y=.5;scene.environmentRotation.y=.5;scene.fog=new THREE.Fog(...(visual?.fog??['#c8dbcf',85,220]));
+ const skyBlur=visual?.skyBlur??(visual?.025:0);
+ scene.background=skyBlur?env.texture:sky;
+ scene.environment=env.texture;scene.environmentIntensity=visual?.lighting?.environment??.65;scene.backgroundIntensity=.85;scene.backgroundBlurriness=skyBlur;scene.backgroundRotation.y=.5;scene.environmentRotation.y=.5;scene.fog=new THREE.Fog(...(visual?.fog??['#c8dbcf',85,220]));
  const sun=new THREE.DirectionalLight('#fff4de',visual?.lighting?.intensity??2.55);sun.position.set(...(visual?.lighting?.sun??[-38,62,24]));sun.target.position.set(...(visual?.lighting?.target??[0,0,-9]));sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-65,right:65,top:65,bottom:-65,near:1,far:180});sun.shadow.bias=-.00015;sun.shadow.normalBias=.045;sun.shadow.autoUpdate=false;sun.shadow.needsUpdate=true;root.add(sun,sun.target);scope.own(sun.shadow);
  const near=new THREE.DirectionalLight('#fff4de',.25);near.position.copy(sun.position).sub(sun.target.position).add(new THREE.Vector3(visual?MAP.spawn.position[0]:0,0,25));near.target.position.set(visual?MAP.spawn.position[0]:0,0,25);near.castShadow=true;near.shadow.mapSize.set(profile.shadow,profile.shadow);Object.assign(near.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:130});near.shadow.normalBias=.035;near.shadow.bias=-.0002;near.shadow.autoUpdate=false;root.add(near,near.target);scope.own(near.shadow);
  root.add(new THREE.HemisphereLight(...(visual?.lighting?.hemisphere??['#d7e7f3','#5b6342',.35])));root.add((visual?.terrain??terrain)(scope,ground));if(visual?.props)root.add(await visual.props({scope,assets,manifest,profile,time,ground}));else root.add(chairs(scope));

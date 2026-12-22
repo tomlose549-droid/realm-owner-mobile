@@ -1,5 +1,29 @@
+// A browser can drop the first emulated click after dragging tackle.
+// Restrict the touch fallback to stationary taps on shop navigation.
+function shopTap(button){
+ let start=null;
+ button.addEventListener('touchstart',event=>{
+  start=event.touches.length===1?event.touches[0]:null;
+ },{passive:true});
+ button.addEventListener('touchmove',event=>{
+  const finger=event.touches[0];
+  if(start&&(event.touches.length!==1||Math.hypot(start.clientX-finger.clientX,start.clientY-finger.clientY)>10))start=null;
+ },{passive:true});
+ button.addEventListener('touchcancel',()=>{start=null;});
+ button.addEventListener('touchend',event=>{
+  const from=start,to=event.changedTouches[0];
+  start=null;
+  if(!event.cancelable||!from||!to||from.identifier!==to.identifier||event.touches.length)return;
+  if(Math.hypot(from.clientX-to.clientX,from.clientY-to.clientY)>10)return;
+  if(!button.contains(document.elementFromPoint(to.clientX,to.clientY)))return;
+  event.preventDefault();
+  button.click();
+ },{passive:false});
+}
+
 // Steering and the hold button own separate touch pointers across all maps.
 export function createMobileControls({canvas,fishing,blocked,onLook}){
+ document.querySelectorAll('#shop-toggle,#shop-close,#shop-dialog [role=tab],#refit-slot-line,#refit-slot-reel').forEach(shopTap);
  const button=document.querySelector('#mobile-action');let actionPointer=null,dragPointer=null,lastX=0,lastY=0,holding=false,lastLabel='';
  function stopHold(){holding=false;fishing.touchReel(false);button.classList.remove('holding');button.setAttribute('aria-pressed','false');}
  function release(){stopHold();actionPointer=dragPointer=null;update();}

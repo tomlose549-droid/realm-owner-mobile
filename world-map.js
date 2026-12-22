@@ -57,10 +57,21 @@ for(const location of WORLD_LOCATIONS){
   marker.addEventListener('click',()=>{if(marker.hidden||marker.disabled)return;if(selected?.id!==location.id){select(location);say('再次点击同一个白色光点进入钓点');}else void run('enter');});
 }
 document.querySelector('#world-version').textContent='V'+releaseVersion();
-function say(message){status.textContent=message;}
+const storeGear=document.createElement('button');
+storeGear.type='button';storeGear.id='world-store-tackle';storeGear.hidden=true;
+storeGear.textContent='将受限装备存入仓库';
+status.after(storeGear);
+function say(message){status.textContent=message;storeGear.hidden=true;}
+storeGear.addEventListener('click',()=>{
+  if(busy||!selected||storeGear.hidden)return;
+  const result=game.storeRestrictedTackle(selected.id);
+  say(result.ok?'已存入 '+result.count+' 件装备，请再次点击钓点进入。':result.error);
+  storeGear.hidden=result.ok;
+});
 function enableMarkers(){for(const marker of markers.values())marker.disabled=busy||!ready||marker.hidden;}
 function syncAccess(quests){unlockedMaps=new Set(WORLD_LOCATIONS.filter(loc=>mapUnlocked(quests,loc.id)).map(loc=>loc.id));for(const [id,marker]of markers){marker.hidden=!unlockedMaps.has(id);marker.setAttribute('aria-hidden',String(marker.hidden));}if(selected&&!unlockedMaps.has(selected.id))select(null);enableMarkers();}
 function select(location){
+  storeGear.hidden=true;
   if(location&&!unlockedMaps.has(location.id))return;
   if(selected||location)preload(location,'preview');
   selected=location;card.hidden=!location;
@@ -84,8 +95,22 @@ function layout(){
   surface.style.width=w+'px';surface.style.height=h+'px';
   panX=Math.max(-(w*zoom+box.width)/2+45,Math.min((w*zoom+box.width)/2-45,panX));panY=Math.max(-(h*zoom+box.height)/2+45,Math.min((h*zoom+box.height)/2-45,panY));
   surface.style.transform=`translate(-50%,-50%) translate(${panX}px,${panY}px) scale(${zoom})`;
-  // Keep nearby Amazon markers separately clickable, including narrow windows.
-  for(const loc of WORLD_LOCATIONS){const gap=Math.min(...WORLD_LOCATIONS.filter(o=>o.id!==loc.id&&unlockedMaps.has(o.id)).map(o=>Math.hypot((loc.x-o.x)*w*zoom,(loc.y-o.y)*h*zoom))),size=Math.max(12,Math.min(44,gap*.65))/zoom,marker=markers.get(loc.id);marker.style.width=size+'px';marker.style.height=size+'px';}
+  // The two Bynoe coastal sites project less than two pixels apart.
+  // Keep their geographic anchors and separate the buttons in screen space.
+  const positions=WORLD_LOCATIONS.map(loc=>({loc,x:loc.x*w*zoom,y:loc.y*h*zoom}));
+  const port=positions.find(p=>p.loc.id==='bynoe-harbour');
+  const island=positions.find(p=>p.loc.id==='indian-island');
+  if(port&&island&&unlockedMaps.has(port.loc.id)&&unlockedMaps.has(island.loc.id)){
+    const dx=island.x-port.x,dy=island.y-port.y,d=Math.hypot(dx,dy);
+    const gap=Math.max(0,21-d);
+    island.x-=gap*.85;island.y-=gap*.527;
+  }
+  for(const {loc,x,y} of positions){
+    const gap=Math.min(...positions.filter(p=>p.loc!==loc&&unlockedMaps.has(p.loc.id)).map(p=>Math.hypot(p.x-x,p.y-y)));
+    const size=Math.max(12,Math.min(44,gap*.65))/zoom,marker=markers.get(loc.id);
+    if(loc.id==='indian-island'){marker.style.left=x/zoom+'px';marker.style.top=y/zoom+'px';}
+    marker.style.width=size+'px';marker.style.height=size+'px';
+  }
   positionPreview();
 
 }
@@ -136,7 +161,7 @@ async function run(action){
   if(busy)return;document.querySelector('#world-reload').hidden=true;const destination=selected?.id;if(action==='enter'&&!unlockedMaps.has(destination)){say('钓点尚未解锁');return;}busy=true;enableMarkers();document.querySelector('#world-warehouse').disabled=true;say(action==='enter'?'正在走向钓点…':'正在打开仓库…');
   if(action==='enter')preload(selected,'enter');
   try{const runtime=await (action==='enter'?loadForEntry(destination):loadGame());if(action==='enter'){await runtime.enter(destination);root.hidden=true;}else runtime.openWarehouse();document.querySelector('#world-reload').hidden=true;say('点击白色光点选择钓点');}
-  catch(error){say(error.entryDenied?error.message:'暂时无法加载：'+error.message+'。可重新选择钓点或重新加载。');document.querySelector('#world-reload').hidden=!!error.entryDenied;}
+  catch(error){say(error.entryDenied?error.message:'暂时无法加载：'+error.message+'。可重新选择钓点或重新加载。');document.querySelector('#world-reload').hidden=!!error.entryDenied;storeGear.hidden=!error.blockedTackle||selected?.id!==destination;}
   finally{preload(null);busy=false;enableMarkers();document.querySelector('#world-warehouse').disabled=false;}
 }
 document.querySelector('#world-preview-close').addEventListener('click',()=>select(null));

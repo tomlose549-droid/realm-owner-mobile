@@ -1,11 +1,11 @@
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
-const root=path.resolve(__dirname,'../..'),out=path.join(root,process.env.REALISTIC_MAP_ID==='amazon-flooded-forest'?'.qa/realistic-forest':process.env.REALISTIC_MAP_ID==='bynoe-harbour'?'.qa/realistic-bynoe':process.env.REALISTIC_MAP_ID==='sac-actun'?'.qa/realistic-cave':process.env.REALISTIC_MAP_ID==='amazon-confluence'?'.qa/realistic-amazon':'.qa/realistic-lake'),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.wav':'audio/wav'};
+const root=path.resolve(__dirname,'../..'),out=path.join(root,process.env.REALISTIC_MAP_ID==='indian-island'?'.qa/realistic-island':process.env.REALISTIC_MAP_ID==='amazon-flooded-forest'?'.qa/realistic-forest':process.env.REALISTIC_MAP_ID==='bynoe-harbour'?'.qa/realistic-bynoe':process.env.REALISTIC_MAP_ID==='sac-actun'?'.qa/realistic-cave':process.env.REALISTIC_MAP_ID==='amazon-confluence'?'.qa/realistic-amazon':'.qa/realistic-lake'),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.wav':'audio/wav'};
 const server=http.createServer((q,r)=>{try{const f=path.resolve(root,decodeURIComponent(new URL(q.url,'http://localhost').pathname.slice(1))||'index.html');if(path.relative(root,f).startsWith('..'))return r.writeHead(403).end();r.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'}).end(fs.readFileSync(f));}catch{r.writeHead(404).end();}});
 (async()=>{let b;try{await new Promise(r=>server.listen(0,'127.0.0.1',r));b=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH,args:['--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:1440,height:1000}}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
  await p.addInitScript(progress=>{window.rodTime=100;window.rodUnit=null;const random=Math.random;window.renderUuidRandom=random;Math.random=()=>window.rodUnit===null?random():window.rodUnit;if(!localStorage.getItem('realm-owner-mobile-save-slots-v1'))localStorage.setItem('realm-owner-mobile-inventory-v1',JSON.stringify({version:1,items:[{id:'1',name:'2号亮片',quantity:10,x:0,y:0}],storage:{version:1,coins:1000,quests:{version:1,mainCompleted:0,counts:[0,0],side1Done:false,shop:progress},equipment:{line:{id:'2',name:'1号鱼线',lineWear:20},reel:null}}}));},require('./progression-fixture.cjs').mapProgress);
  await require('./render-rng-fixture.cjs')(p);
  // Keep the renderer's shared sky and shadow caches consistent across runs.
- if(process.env.REALISTIC_MAP_ID==='sac-actun'){
+ if(['sac-actun','indian-island','bynoe-harbour'].includes(process.env.REALISTIC_MAP_ID)){
    await p.route('**/weather-rules.js*',r=>r.fulfill({contentType:'text/javascript',
      body:fs.readFileSync(path.join(root,'weather-rules.js'),'utf8').replace(/export function weatherUnit\(\)\{[^}]+\}/,'export function weatherUnit(){return .2;}')}));
  }
@@ -34,7 +34,7 @@ const server=http.createServer((q,r)=>{try{const f=path.resolve(root,decodeURICo
  await keepFishing('net-ready',['low','medium','high']);await p.locator('#backpack-toggle').click();await p.evaluate(()=>window.rodTime+=20);await new Promise(r=>setTimeout(r,100));assert.equal((await state()).fishing.state,'net-ready');await p.locator('#inventory-close').click();await p.waitForFunction(()=>!window.lakeside.getState().paused);await p.evaluate(()=>window.rodUnit=.8);await p.locator('#net-spot').click();await tick(.3);assert.ok(Math.abs((await state()).fishing.visuals.netRoll)>.5);await p.screenshot({path:path.join(out,'right-side-net-scoop.png')});await tick(.41);s=await state();assert.equal(s.fishing.state,'caught');assert.equal(s.fishing.catches,1);assert.equal(s.inventory.items.filter(i=>i.name==='罗非鱼').length,1);assert.equal(s.storage.equipment.line.lineWear,19);await tick(1);
  await owner('金龙鱼');await p.evaluate(()=>window.rodUnit=0);await cast();s=await state();const delay=s.fishing.rods[0].biteAt-s.fishing.rods[0].castAt;await tick(delay-.9+.01);await choose(0);await reelToNet();await p.evaluate(()=>window.rodUnit=1);await p.locator('#net-spot').click();await tick(.71);assert.equal((await state()).fishing.state,'net-struggling');assert.equal((await state()).fishing.ownerMode.remaining,10);await keepFishing('net-struggling',['medium','high']);await tick(2.61);s=await state();assert.equal(s.fishing.state,'idle');assert.equal(s.inventory.items.some(i=>i.name==='金龙鱼'),false);assert.equal(s.fishing.ownerMode.remaining,10);assert.equal(s.storage.equipment.line.lineWear,18);
  await p.evaluate(()=>window.rodUnit=0);await cast();await tick(14.11);await choose(0);await reelToNet();await p.evaluate(()=>window.rodUnit=1);await p.locator('#net-spot').click();await tick(.71);assert.equal((await state()).fishing.state,'net-struggling');await p.mouse.click(720,500);s=await state();assert.equal(s.fishing.state,'caught');assert.equal(s.inventory.items.filter(i=>i.name==='金龙鱼').length,1);assert.equal(s.fishing.ownerMode.remaining,9);assert.equal(s.storage.equipment.line.lineWear,17);assert.equal(s.inventory.items.find(i=>i.name==='2号亮片').quantity,8);await tick(1);const raw=await disk();assert.ok(raw.slots.find(slot=>slot.id===raw.activeId).data.discoveries.fishIds.includes('GOLDEN_AROWANA'));assert.deepEqual(errors,[]);
- if(['sac-actun','bynoe-harbour'].includes(process.env.REALISTIC_MAP_ID)){const saved=JSON.stringify(await disk());
+ if(['sac-actun','bynoe-harbour','indian-island'].includes(process.env.REALISTIC_MAP_ID)){const saved=JSON.stringify(await disk());
   // Switching DPR releases both refraction attachments until the first resized frame.
   async function warmHigh(){
    await p.evaluate(()=>lakeside.setQuality('high'));
@@ -44,14 +44,28 @@ const server=http.createServer((q,r)=>{try{const f=path.resolve(root,decodeURICo
   }
   // The held rod now belongs to the film view. Upload the shared classic
   // rod in an idle frame before comparing repeated low -> high cycles.
-  if(process.env.REALISTIC_MAP_ID==='sac-actun'){
+  if(['sac-actun','indian-island','bynoe-harbour'].includes(process.env.REALISTIC_MAP_ID)){
     await p.evaluate(()=>lakeside.setQuality('low'));
     const frames=(await state()).frames;
     await p.waitForFunction(f=>lakeside.getState().frames>=f+2,frames);
   }
   const warm=await warmHigh();for(let i=0;i<2;i++){await p.evaluate(()=>lakeside.setQuality('low'));assert.deepEqual(await warmHigh(),warm);assert.equal(JSON.stringify(await disk()),saved);}await p.locator('#warehouse-toggle').click();await p.locator('#warehouse-dialog').waitFor();const released=await state();assert.equal(released.mapSession.liveMaps,0);assert.equal(released.mapSession.liveFishing,0);
    // The renderer can still own the idle rod depending on its last visible frame.
-   assert.ok([14,25].includes(released.gpu.geometries),JSON.stringify(released.gpu));
+   if(['indian-island','bynoe-harbour'].includes(process.env.REALISTIC_MAP_ID)){
+     // Compare the same map against itself after another visit. The classic rod
+     // remains uploaded on the world screen when it was visible before exit.
+     assert.ok(released.gpu.geometries<=25,JSON.stringify(released.gpu));
+     await p.locator('#warehouse-close').click();
+     const marker=p.locator('[data-map-id="'+process.env.REALISTIC_MAP_ID+'"]');
+     if(await p.evaluate(id=>worldMap.getState().selectedMap!==id,process.env.REALISTIC_MAP_ID))await marker.click();
+     await marker.click();await require('./finish-workbench.cjs')(p);
+     await p.waitForFunction(()=>lakeside.getState().screen==='lake');
+     await warmHigh();
+     await p.locator('#warehouse-toggle').click();await p.locator('#warehouse-dialog').waitFor();
+     const again=await state();
+     assert.equal(again.mapSession.liveMaps,0);assert.equal(again.mapSession.liveFishing,0);
+     assert.deepEqual(again.gpu,released.gpu);
+   }else assert.ok([14,25].includes(released.gpu.geometries),JSON.stringify(released.gpu));
    assert.ok(released.gpu.textures<=3,'only renderer-shared textures may remain after release');assert.deepEqual(errors,[]);}
- const report={result:'passed',renderingStagesPreserved:preserved,bynoeRepeatedReleaseChecked:process.env.REALISTIC_MAP_ID==='bynoe-harbour',caveRepeatedReleaseChecked:process.env.REALISTIC_MAP_ID==='sac-actun',threePhysicalRods:true,original23mTargets:true,maxThree:true,firstBatchOneLure:true,missReplacementOneLure:true,independentTimeouts:true,otherRodsNoWear:true,oneSelectedWear:true,chordReeling:true,modalPauseAllTimers:true,noPrematureAward:true,noFishModel:true,bubblesAndNet:true,rightSideScoop:true,netFailureNoAward:true,redGuaranteedStruggle:true,secondClickSuccess:true,ownerOnlyCountsFinalCatch:true,pageErrors:errors};fs.writeFileSync(path.join(out,'acceptance.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+ const report={result:'passed',renderingStagesPreserved:preserved,islandRepeatedReleaseChecked:process.env.REALISTIC_MAP_ID==='indian-island',bynoeRepeatedReleaseChecked:process.env.REALISTIC_MAP_ID==='bynoe-harbour',caveRepeatedReleaseChecked:process.env.REALISTIC_MAP_ID==='sac-actun',threePhysicalRods:true,original23mTargets:true,maxThree:true,firstBatchOneLure:true,missReplacementOneLure:true,independentTimeouts:true,otherRodsNoWear:true,oneSelectedWear:true,chordReeling:true,modalPauseAllTimers:true,noPrematureAward:true,noFishModel:true,bubblesAndNet:true,rightSideScoop:true,netFailureNoAward:true,redGuaranteedStruggle:true,secondClickSuccess:true,ownerOnlyCountsFinalCatch:true,pageErrors:errors};fs.writeFileSync(path.join(out,'acceptance.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));
 }finally{if(b)await b.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

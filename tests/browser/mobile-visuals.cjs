@@ -2,7 +2,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),assert=req
 const root=path.resolve(__dirname,'../..'),out=path.join(root,'.qa/mobile-visuals'),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.wav':'audio/wav'};
 const server=http.createServer((q,r)=>{try{const f=path.resolve(root,decodeURIComponent(new URL(q.url,'http://localhost').pathname.slice(1))||'index.html');if(path.relative(root,f).startsWith('..'))return r.writeHead(403).end();r.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'}).end(fs.readFileSync(f));}catch{r.writeHead(404).end();}});
 fs.mkdirSync(out,{recursive:true});
-const maps={'summer-pond':['okeechobee',0],'amazon-confluence':['amazon',28],'amazon-flooded-forest':['flooded-forest',43],'sac-actun':['sac-actun',87]};
+const maps={'summer-pond':['okeechobee',0],'amazon-confluence':['amazon',28],'amazon-flooded-forest':['flooded-forest',43],'sac-actun':['sac-actun',116],'bynoe-harbour':['bynoe',0],'indian-island':['indian-island',0]};
 async function review(){
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--enable-webgl','--ignore-gpu-blocklist']});

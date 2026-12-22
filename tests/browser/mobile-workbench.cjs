@@ -9,7 +9,7 @@ const root=path.resolve(__dirname,'../..'),out=path.join(root,'.qa/mobile-workbe
 const items=['1号亮片','1号亮片','2号亮片','3号亮片','4号亮片-中体型吸引','5号假饵']
   .map((name,i)=>({id:String(i+1),name,quantity:5,x:i%5,y:Math.floor(i/5)}));
 const box=['6号鱼线','2号渔轮-常规级'].map((name,i)=>({id:String(i+7),name,x:2*i,y:0}));
-const seed=withMapAccess({version:1,items,storage:{version:1,coins:100,boxes:[{unlocked:true,items:box}]}});
+const seed=withMapAccess({version:1,items,storage:{version:1,coins:129,boxes:[{unlocked:true,items:box}]}});
 
 async function exercise(browser,url){
   const portrait={width:390,height:844},landscape={width:844,height:390};
@@ -51,7 +51,7 @@ async function exercise(browser,url){
   await p.waitForFunction(()=>window.worldMap?.getState().ready);
   const cave='#world-sac-actun-point';
   await tap(cave);
-  assert.match(await loc('#world-entry-fee').textContent(),/87 金币/);
+  assert.match(await loc('#world-entry-fee').textContent(),/116 金币/);
   await tap(cave);await bench();
   assert.equal(await loc('.wb-item').count(),5);
   await shot('lures');
@@ -60,7 +60,7 @@ async function exercise(browser,url){
   await drag('.wb-item','.wb-target');
   assert.equal(await loc('.wb-item:disabled').count(),1);
   await tap('.wb-cancel');await done();
-  assert.equal((await state()).storage.coins,100);
+  assert.equal((await state()).storage.coins,129);
   await tap(cave);await bench();
   await loc('.wb-item').first().tap();await tap('.wb-target');
   assert.equal(await loc('.wb-item:disabled').count(),1);
@@ -69,6 +69,7 @@ async function exercise(browser,url){
   await done();await p.waitForFunction(()=>lakeside.getState().screen==='lake');
   assert.equal((await state()).storage.coins,13);
   assert.ok((await state()).inventory.items.every(i=>i.quantity===5));
+  await loc('#mobile-action').waitFor({state:'visible'});
   const beforeRefit=(await state()).storage;
   await tap('#shop-toggle');await tap('#shop-refit-tab');await equip(7);
   await drag('.wb-item','.wb-target');await shot('line-landscape');

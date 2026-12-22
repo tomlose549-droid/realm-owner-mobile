@@ -1,0 +1,17 @@
+{
+  "sourceName": "6号假饵.png",
+  "sourceSHA256": "1e6953b0efee18a61ccb5772b268b371db1a891f883480d92a56f7bb67341439",
+  "fullSHA256": "8d80667b8091227f1a2b3fab8b0762d4cfdc48743020c072f361663fe8cec332",
+  "thumbnailSHA256": "cb0d5336dda6109820661d75e7fb26d154d6ec69a09fc897e1b1791d69e572b3",
+  "size": [
+    512,
+    168
+  ],
+  "limit": [
+    512,
+    384
+  ],
+  "format": "WEBP",
+  "lossless": true,
+  "background": "transparent source; alpha preserved"
+}
