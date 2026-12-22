@@ -76,7 +76,7 @@ function prepareModal(){
 }
 function finishModal(){discoveries.flush();playerStorage.flush();if(cloudAccount.status().canPlay&&!inWorld&&!renderBusy&&!document.querySelector('dialog[open]')){gameTime.resume();fishing.resumeAudio();map?.setPaused(false);clock.reset();renderMetrics.resetWindow();nextFrame=performance.now();sampleStart=nextFrame;sampleFrames=0;}}
 const saveSlots=createSaveSlots({storage:cloudAccount.storage});
-const playerStorage=createPlayerStorage({storage:saveSlots.storage,onSaveError:()=>toast('存储空间不足或不可用，请稍后重试保存')});
+const playerStorage=createPlayerStorage({storage:saveSlots.storage,getMapId:()=>inWorld?null:map?.context.id,onSaveError:()=>toast('存储空间不足或不可用，请稍后重试保存')});
 const inventory=createInventory({store:playerStorage,toast,onOpen:prepareModal,onClose:finishModal});
 const discoveries=createFishDiscoveries({storage:saveSlots.storage,items:[...playerStorage.model.inventory.items,...playerStorage.model.boxes.flatMap(box=>box.items)],onSaveError:()=>toast('图鉴解锁记录暂未保存，本次游戏仍可查看')});
 window.addEventListener('focus',()=>discoveries.flush());
@@ -88,7 +88,7 @@ const lureCasting=createLureCasting({store:playerStorage,getEncounters:encounter
 const shop=createShop({store:playerStorage,getEncounters:encounters,onOpen:prepareModal,onClose:finishModal,isFishing:()=>fishing.isActive()});
 const mapSession=createMapSession({
   createMap:prepareMapView,
-  createFishing:(next,ownerState)=>createFishing({ownerState,onRoundEnd:outcome=>lureCasting.finish(outcome),prepareCast:options=>lureCasting.prepare(options),beginFight:()=>lureCasting.beginFight(),scene,camera,player:next.playerPosition,mapContext:next.context,canvas,idleRod:rod,toast,getTime:()=>gameTime.now(),onCaught:name=>{inventory.addFish(name);if(!isSnack(name))discoveries.unlock(name);},onReady:heading=>{targetYaw=heading;targetPitch=next.context.spawn.pitch;keys.clear();stopDragging();},onCast:()=>{dismissWelcome();keys.clear();stopDragging();},onHook:()=>{keys.clear();stopDragging();}}),
+  createFishing:(next,ownerState)=>createFishing({ownerState,isDiscovered:id=>discoveries.has(id),onRoundEnd:outcome=>lureCasting.finish(outcome),prepareCast:options=>lureCasting.prepare(options),beginFight:()=>lureCasting.beginFight(),scene,camera,player:next.playerPosition,mapContext:next.context,canvas,idleRod:rod,toast,getTime:()=>gameTime.now(),onCaught:name=>{inventory.addFish(name);if(!isSnack(name))discoveries.unlock(name);},onReady:heading=>{targetYaw=heading;targetPitch=next.context.spawn.pitch;keys.clear();stopDragging();},onCast:()=>{dismissWelcome();keys.clear();stopDragging();},onHook:()=>{keys.clear();stopDragging();}}),
   onRelease:()=>renderer.renderLists.dispose()
 });
 // UI/input listeners are registered once and forward to the currently owned fishing instance.
@@ -337,6 +337,10 @@ export const gameUI={
       else if(effect.command==='realm owner'&&!fishing.setForcedFish(effect.fish))throw Error('请结束本轮后再应用指定鱼种');
     }
     if(slot?.data.remoteEffects?.length){const cleared=saveSlots.clearRemoteEffects(slot.data.remoteEffects.map(e=>e.id));if(!cleared.ok)throw Error(cleared.error);if(!await cloudAccount.flush())throw Error(cloudAccount.status().error);toast('收到的天气 / 指定鱼种效果已生效');}return result;},
+  storeRestrictedTackle(id){
+    if(!inWorld||mapEntry.busy||!cloudAccount.status().canPlay)return {ok:false,error:'请返回世界地图并检查存档同步。'};
+    return playerStorage.run('storeRestrictedTackle',[id]);
+  },
   openWarehouse(){document.querySelector('#warehouse-toggle').click();}
 };
 let cloudPaused=false;

@@ -1,0 +1,17 @@
+{
+  "sourceName": "9号硬饵.png",
+  "sourceSHA256": "4f85bc30d77766c88be3b1ec851c9f592248b45868a2e81481010f5a8c0f742b",
+  "fullSHA256": "ea2408ba395730bc436bb7b1fccdcd4220f69839fcfdf66e1b94748cc09ad8cd",
+  "thumbnailSHA256": "e19eca86ce1e151b8c3e4dc86eea8a37857d82360e114b47e0d814b71feb906f",
+  "size": [
+    512,
+    177
+  ],
+  "limit": [
+    512,
+    384
+  ],
+  "format": "WEBP",
+  "lossless": true,
+  "background": "transparent source; alpha preserved"
+}
