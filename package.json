@@ -1,6 +1,6 @@
 {
   "name": "realm-owner-mobile",
-  "version": "0.107.1",
+  "version": "0.107.4",
   "private": true,
   "type": "module",
   "description": "realm owner mobile：触屏钓鱼与加载页捞鱼小游戏",
