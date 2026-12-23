@@ -17,7 +17,7 @@ async function run(){
     browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH,args:['--enable-unsafe-swiftshader']});
     page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
     const touch=await page.context().newCDPSession(page);
-    page.setDefaultTimeout(15000);
+    page.setDefaultTimeout(35000);
     const errors=[];
     page.on('pageerror',e=>{errors.push(e.message);console.error(e.stack);});
     await page.addInitScript(saved=>{
@@ -47,7 +47,34 @@ async function run(){
     await hold('#warehouse-grid');
     await opened();
     await page.waitForFunction(()=>window.lakeside.getState().screen==='lake');
-    await page.evaluate(()=>window.lakeside.setQuality('high'));
+    const current=()=>page.evaluate(()=>window.lakeside.getState());
+    const tier=async quality=>{
+      await page.evaluate(q=>window.lakeside.setQuality(q),quality);
+      const state=await current();
+      assert.equal(state.quality,quality);
+      assert.equal(state.map.backend,quality==='low'?'classic':'realistic');
+      assert.equal(state.map.waterMeshes,0);
+      assert.equal(state.map.reflectionTargetCount,0);
+      assert.equal(state.map.ambientFish,0);
+      assert.ok(state.map.pouches>=100&&state.map.tubes>=100);
+      assert.equal(await page.isVisible('#welcome'),false);
+      if(process.env.SNACK_PREVIEW)await page.screenshot({path:'.qa/snack-'+quality+'.jpg',quality:92});
+    };
+    await tier('low');
+    const swipe=async (from,to)=>{
+      await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:from,y:390}]});
+      await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:to,y:390}]});
+      await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    };
+    for(let i=0;i<2;i++)await swipe(55,340);
+    await page.waitForFunction(()=>Math.abs(window.lakeside.getState().yaw)>1.35);
+    await page.tap('#mobile-action');
+    assert.equal((await current()).fishing.rods.length,0,'touch cast outside bag rejected');
+    for(let i=0;i<2;i++)await swipe(340,55);
+    await page.waitForFunction(()=>Math.abs(window.lakeside.getState().yaw)<.02);
+    if(process.env.SNACK_PREVIEW)await page.waitForTimeout(2100);
+    await tier('medium');
+    await tier('high');
     await page.tap('#backpack-toggle');
     await page.waitForFunction(()=>document.querySelectorAll('#inventory-grid [data-item-kind="collectible"][data-image-state="ready"]').length===2);
     assert.ok(await page.locator('#inventory-grid [data-item-kind="collectible"]').evaluateAll(items=>items.every(el=>getComputedStyle(el).backgroundImage.includes('gradient')&&getComputedStyle(el.querySelector('img')).opacity==='1')));
@@ -66,7 +93,9 @@ async function run(){
     assert.equal(state.fishing.rods.length,3);
     assert.equal(state.mapSession.liveMaps,1);
     assert.equal(state.storage.coins,67);
+    assert.equal(state.fishing.visuals.waves.poolSize,0);
     await page.evaluate(()=>window.lakeside.setQuality('low'));
+    assert.equal((await current()).fishing.rods.length,3);
     await page.tap('#warehouse-toggle');
     await page.waitForSelector('#warehouse-dialog[open]');
     assert.equal(await page.evaluate(()=>window.lakeside.getState().mapSession.liveMaps),0);
@@ -88,6 +117,13 @@ async function run(){
     await page.waitForSelector('#warehouse-bag [data-item-kind="token"]');
     await hold('#warehouse-bag');
     await opened();
+    await page.waitForFunction(()=>window.lakeside.getState().screen==='lake');
+    const baseline=(await current()).gpu;
+    for(const q of ['high','medium','low','high','low']){
+      await page.evaluate(q=>window.lakeside.setQuality(q),q);
+      assert.equal((await current()).quality,q);
+      if(q==='low')assert.deepEqual((await current()).gpu,baseline);
+    }
     assert.deepEqual(errors,[]);
     console.log('Token entry, collectible thumbnails, 3 rods and free entry passed');
   }catch(error){

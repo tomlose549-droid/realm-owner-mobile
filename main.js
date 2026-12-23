@@ -128,7 +128,7 @@ document.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')fishing
 window.addEventListener('blur', () => {stopDragging();keys.clear();fishing.release();});
 document.addEventListener('visibilitychange', () => {stopDragging();keys.clear();fishing.release();renderMetrics.resetWindow();});
 const settingsToggle=document.querySelector('#settings-toggle'),settingsPanel=document.querySelector('#settings-panel');
-mobileControls=createMobileControls({canvas,fishing,blocked:()=>!cloudAccount.status().canPlay||renderBusy||inWorld||gameTime.paused||!settingsPanel.hidden||Boolean(document.querySelector('dialog[open]')),onLook:(dx,dy)=>{targetYaw-=dx*.003;targetPitch=THREE.MathUtils.clamp(targetPitch-dy*.0027,-1.12,.94);dismissWelcome();}});
+mobileControls=createMobileControls({canvas,fishing,isSnackRoom:()=>map?.context.id===ROOM_ID,blocked:()=>!cloudAccount.status().canPlay||renderBusy||inWorld||gameTime.paused||!settingsPanel.hidden||Boolean(document.querySelector('dialog[open]')),onLook:(dx,dy)=>{targetYaw-=dx*.003;targetPitch=THREE.MathUtils.clamp(targetPitch-dy*.0027,-1.12,.94);dismissWelcome();}});
 function setSettingsOpen(open) {
   settingsPanel.hidden=!open;settingsToggle.setAttribute('aria-expanded',String(open));
   settingsToggle.title=open?'收起设置':'展开设置';settingsToggle.setAttribute('aria-label',settingsToggle.title);

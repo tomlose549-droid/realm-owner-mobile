@@ -22,13 +22,13 @@ function shopTap(button){
 }
 
 // Steering and the hold button own separate touch pointers across all maps.
-export function createMobileControls({canvas,fishing,blocked,onLook}){
+export function createMobileControls({canvas,fishing,blocked,onLook,isSnackRoom=()=>false}){
  document.querySelectorAll('#shop-toggle,#shop-close,#shop-dialog [role=tab],#refit-slot-line,#refit-slot-reel').forEach(shopTap);
  const button=document.querySelector('#mobile-action');let actionPointer=null,dragPointer=null,lastX=0,lastY=0,holding=false,lastLabel='';
  function stopHold(){holding=false;fishing.touchReel(false);button.classList.remove('holding');button.setAttribute('aria-pressed','false');}
  function release(){stopHold();actionPointer=dragPointer=null;update();}
  function update(){
-  const state=fishing.inputState(),canCast=fishing.canTouchCast(),labels={casting:'抛竿中',waiting:canCast?'再抛一竿':'静候咬钩',bite:canCast?'再抛一竿':'点咬钩竿',fighting:'收线','net-ready':'点水波抄鱼','net-scooping':'抄鱼中','net-struggling':'确认抄起',caught:'收竿中',idle:'抛竿'};
+  const state=fishing.inputState(),dry=isSnackRoom(),canCast=fishing.canTouchCast(),labels={casting:'抛竿中',waiting:canCast?'再抛一竿':'静候咬钩',bite:canCast?'再抛一竿':'点咬钩竿',fighting:'收线','net-ready':dry?'点标记抄起':'点水波抄鱼','net-scooping':dry?'抄起中':'抄鱼中','net-struggling':'确认抄起',caught:'收竿中',idle:'抛竿'};
   button.hidden=blocked();button.disabled=!(canCast||state==='fighting'||state==='net-struggling');
   const label=labels[state]??'抛竿';if(label!==lastLabel){button.textContent=label;button.setAttribute('aria-label',state==='fighting'?'按住收线，松开停止':label);lastLabel=label;}
   if(state!=='fighting'&&holding)stopHold();
